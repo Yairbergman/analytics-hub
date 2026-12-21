@@ -1,0 +1,47 @@
+# Raw data exports
+*.csv
+*.tsv
+*.parquet
+*.xlsx
+*.xls
+*.db
+*.duckdb
+*.sqlite
+exports/
+
+# Data folders: keep structure (.gitkeep, README), never the data
+data/**
+!data/README.md
+!data/raw/
+!data/cleaned/
+!data/raw/.gitkeep
+!data/cleaned/.gitkeep
+data/raw/*.csv
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+*secret*
+*credential*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Private personal context (kept local on public repo)
+context/about-yair-projects.md
