@@ -6,6 +6,14 @@ Ready-to-paste prompts for running a disciplined, human-in-the-loop 45-minute an
 
 ## 1. Opening Command
 **When to use:** Minute 0, right after opening the repo and dataset — before any analysis starts.
+
+**Default (Claude Code / this repo — `CLAUDE.md` auto-loaded):**
+```text
+These are the files, help with the analysis.
+```
+`CLAUDE.md` handles the full Gate 1–3 protocol automatically. If the files are not already in `data/raw/` or a `practice/` subfolder, name them in the same one-liner.
+
+**Fallback (web chats where `CLAUDE.md` is not auto-loaded):**
 ```text
 This is an analytics interview task. Read the question file and the data structure, run a basic profile, and show me the columns and proposed relationships between tables — no analysis yet, no conclusions. I approve every step before you continue.
 ```
