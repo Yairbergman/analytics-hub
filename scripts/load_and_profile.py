@@ -9,6 +9,9 @@ Usage:
 Profile: shape, dtypes, null counts (%), exact duplicate rows, unique ID check.
 Cleaning: snake_case column names, strip whitespace in text columns,
 drop exact duplicate rows, write <stem>_cleaned.csv to the output dir.
+
+IDs are kept as text (see load_csv), so leading zeros and long IDs survive.
+The notebooks import load_csv and to_snake_case from this file.
 """
 
 import argparse
@@ -50,6 +53,31 @@ def detect_id_column(columns):
         if c.endswith("_id"):
             return c
     return None
+
+
+def infer_column(s: pd.Series, name: str) -> pd.Series:
+    """Give a text column a type only when no information is lost."""
+    vals = s.dropna().str.strip()
+    vals = vals[vals != ""]
+    snake = to_snake_case(name)
+    if vals.empty or snake == "id" or snake.endswith("_id"):
+        return s
+    if vals.str.lower().isin(["true", "false"]).all():
+        return s.str.strip().str.lower().map({"true": True, "false": False}).astype("boolean")
+    # Leading zeros (zip codes, account numbers) and 16+ digit numbers stay text.
+    if vals.str.match(r"[+-]?0\d").any() or vals.str.fullmatch(r"[+-]?\d{16,}").any():
+        return s
+    if pd.to_numeric(vals, errors="coerce").isna().any():
+        return s
+    num = pd.to_numeric(s.str.strip().replace("", None), errors="coerce")
+    # Int64 holds nulls, so 5 does not turn into 5.0 when a column has gaps.
+    return num.astype("Int64") if vals.str.fullmatch(r"[+-]?\d+").all() else num
+
+
+def load_csv(path, **kwargs) -> pd.DataFrame:
+    """Read a CSV without damaging IDs. Use this instead of pd.read_csv."""
+    df = pd.read_csv(path, dtype=str, **kwargs)
+    return pd.DataFrame({c: infer_column(df[c], c) for c in df.columns})
 
 
 def text_columns(df: pd.DataFrame):
@@ -136,7 +164,7 @@ def main(argv=None):
     if not path.is_file():
         sys.exit(f"Error: file not found: {path}")
 
-    df = pd.read_csv(path)
+    df = load_csv(path)
     print(f"Loaded: {path}\n")
 
     # Work on snake_case names so --id-col and auto-detection match consistently.

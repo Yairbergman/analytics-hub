@@ -13,6 +13,8 @@ my-skills/
     └── scripts/        # optional helper scripts
 ```
 
+Then run `scripts/link_skills.sh` so Claude Code loads it. A skill here replaces a vendored one with the same name.
+
 ## Candidates to add (from existing work)
 - **analysis-method** — definitions before queries, profile before metrics, QA gate, answer-first output.
 - **no-ai-tells-writing** — writing filter that removes AI tells from drafts.

@@ -1,63 +1,41 @@
-# Analytics Interview Case
+# analytics-hub
 
-## Business Question
-_<State the business question in one sentence, e.g. "Which customer segment drives churn, and what is the impact of fixing it?">_
+A kit for running an analytics case with Claude in 45 minutes: a runbook with approval stops, a profiler, QA checks and 26 analysis skills.
 
-## Dataset
-_<Describe the dataset: source, what one row represents (grain), key columns, time range, number of rows.>_
+## Start a case
 
-## Tools Used
-Python · pandas · Jupyter · SQL (DuckDB / Postgres / Databricks) · matplotlib
-
-## Method
-1. **Profile** (`notebooks/01_data_profile.ipynb`): shape, dtypes, nulls, duplicates, unique ID / grain, distributions.
-2. **Clean** (`notebooks/02_cleaning.ipynb`): snake_case columns, trim text, handle nulls and duplicates explicitly, verify row counts and grain, save to `data/cleaned/`.
-3. **Analyze** (`notebooks/03_analysis.ipynb`): headline metrics, segment breakdowns, top-account concentration, low / base / high impact range.
-4. **Visualize** (`notebooks/04_visualizations.ipynb`): one takeaway per chart, exported for the presentation.
-
-Assumptions are stated upfront in [`ASSUMPTIONS.md`](ASSUMPTIONS.md).
-
-## Key Findings
-1. **_<Finding 1, answer first>_**: _<supporting number>_.
-2. **_<Finding 2>_**: _<supporting number>_.
-3. **_<Finding 3>_**: _<supporting number>_.
-
-## Limitations
-- _<e.g. short time window / missing fields>_.
-- _<e.g. correlation vs. causation; hypotheses still to validate>_.
-
-## How to Run
 ```bash
-pip install pandas matplotlib jupyter
-
-# 1. Put the raw file in data/raw/, then profile and save a cleaned copy
-python3 scripts/load_and_profile.py data/raw/dataset.csv --id-col <id_column>
-
-# 2. Run the notebooks in order
-jupyter notebook notebooks/
-# or non-interactively:
-jupyter nbconvert --to notebook --execute --inplace notebooks/0*.ipynb
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
 ```
 
-SQL QA checks, dedup and join patterns: [`sql/sample_queries.sql`](sql/sample_queries.sql).
+1. Put the data file in `data/raw/`. It is never committed.
+2. Open Claude Code in this folder and accept the trust prompt, so the skills and the SQL guard load.
+3. Open [`RUNBOOK.md`](RUNBOOK.md) and paste the first prompt.
 
----
+Do the setup before the clock starts.
 
-## About this repo (analytics-hub)
+## What is where
 
-Yair Bergman's personal analytics repo: standards, context, templates, playbooks and analysis folders, plus a vendored copy of Nimrod Fisher's `data-analytics-skills`.
+| Need | File |
+|---|---|
+| Steps, timing, prompts to paste | [`RUNBOOK.md`](RUNBOOK.md) |
+| Rules Claude follows | [`CLAUDE.md`](CLAUDE.md) |
+| Fill in per case | [`DATA_CONTEXT.md`](DATA_CONTEXT.md), [`ASSUMPTIONS.md`](ASSUMPTIONS.md) |
+| Fix for a common data trap | [`BASE_CASES.md`](BASE_CASES.md) |
+| Checks before sharing a number | [`standards/QA_GATE.md`](standards/QA_GATE.md) |
+| Profile and clean a CSV | [`scripts/load_and_profile.py`](scripts/load_and_profile.py) |
+| Grain, concentration and join checks | [`templates/eda-starter.py`](templates/eda-starter.py) |
+| SQL patterns and QA queries | [`sql/`](sql/sample_queries.sql), [`playbooks/`](playbooks/sql-qa-checks.sql) |
+| Notebooks, in order | [`notebooks/`](notebooks/) |
+| Readout template | [`templates/analysis-brief.md`](templates/analysis-brief.md) |
+| Finished work, one folder each | [`analyses/`](analyses/README.md) |
+| Practice case | [`practice/`](practice/apono-mock-case/INTERVIEW_TASK.md) |
 
-- [`standards/QA_GATE.md`](standards/QA_GATE.md): pre-share QA checklist
-- [`vendor/data-analytics-skills/`](vendor/data-analytics-skills/): Nimrod Fisher's skills (see `vendor/UPSTREAM.md` for updates)
-- [`playbooks/`](playbooks/sql-qa-checks.sql): reusable SQL QA checks
-- [`templates/`](templates/): analysis brief, EDA starter, metric view spec
-- [`context/`](context/): background and `DATA_CONTEXT` template
-- [`CLAUDE.md`](CLAUDE.md): agent instructions and QA rules
-- [`analyses/`](analyses/README.md): `YYYY-MM-DD-topic/` folder convention
+## Skills
 
-### Push to a new private GitHub repo
+The skills come from [nimrodfisher/data-analytics-skills](https://github.com/nimrodfisher/data-analytics-skills) (MIT), pinned in [`vendor/UPSTREAM.md`](vendor/UPSTREAM.md) and linked into `.claude/`. After updating them or adding one to `my-skills/`, run:
 
 ```bash
-git remote add origin <url>
-git push -u origin main
+./scripts/link_skills.sh
 ```

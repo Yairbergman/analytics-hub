@@ -8,6 +8,7 @@
 *.duckdb
 *.sqlite
 exports/
+outputs/
 
 # Data folders: keep structure (.gitkeep, README), never the data
 data/**
@@ -17,6 +18,8 @@ data/**
 !data/raw/.gitkeep
 !data/cleaned/.gitkeep
 data/raw/*.csv
+practice/**/data/*
+!practice/**/data/.gitkeep
 
 # Secrets
 .env
@@ -43,5 +46,6 @@ venv/
 env/
 ENV/
 
-# Private personal context (kept local on public repo)
+# Private personal context (stays on this machine)
+.claude/settings.local.json
 context/about-yair-projects.md

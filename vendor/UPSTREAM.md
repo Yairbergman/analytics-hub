@@ -34,9 +34,10 @@ git status --short vendor/
 git diff --stat -- vendor/
 echo "Update vendor/UPSTREAM.md: pinned commit $NEW_SHA ($NEW_DATE)"
 
-# 4. Optional: validate the skills, then commit
+# 4. Relink the skills, validate, then commit
+./scripts/link_skills.sh
 python3 vendor/data-analytics-skills/validate_skills.py || true
-git add vendor/
+git add vendor/ .claude/
 git commit -m "Update vendored data-analytics-skills to ${NEW_SHA:0:7}"
 ```
 

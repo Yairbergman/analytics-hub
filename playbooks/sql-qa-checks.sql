@@ -41,6 +41,19 @@ UNION ALL
 SELECT 'new', SUM(n) FROM new;
 
 -- Side-by-side bucket comparison to see what moved where.
+-- (The CTEs are repeated because they only exist for one statement.)
+WITH old AS (
+  SELECT <old_bucket_col> AS bucket, COUNT(*) AS n
+  FROM <old_table>
+  WHERE <date_col> BETWEEN '<start_date>' AND '<end_date>'
+  GROUP BY <old_bucket_col>
+),
+new AS (
+  SELECT <new_bucket_col> AS bucket, COUNT(*) AS n
+  FROM <new_view>
+  WHERE <date_col> BETWEEN '<start_date>' AND '<end_date>'
+  GROUP BY <new_bucket_col>
+)
 SELECT COALESCE(o.bucket, n.bucket) AS bucket, o.n AS old_n, n.n AS new_n,
        COALESCE(n.n, 0) - COALESCE(o.n, 0) AS diff
 FROM old o
