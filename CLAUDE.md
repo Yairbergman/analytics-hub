@@ -4,6 +4,27 @@ Personal analytics repo of Yair Bergman (Product Analyst, Lusha). Follow these i
 
 ---
 
+## Default Auto-Start Rule (Interview & Assignment Mode)
+
+Whenever Yair shares or points to a dataset and/or task prompt — even with a one-liner like *"These are the files, help with the analysis"* — Claude MUST automatically start the full human-in-the-loop Gate 1–3 workflow. Do not wait for a longer prompt.
+
+**On that trigger, immediately:**
+
+1. Read `WORKFLOW.md`, `BASE_CASES.md`, `CLAUDE_COMMANDS.md`, and the provided task/question file(s) (whether attached in chat, in `data/raw/`, or in a subfolder like `practice/`).
+2. Profile every provided data file using `scripts/load_and_profile.py` (or Python if in a browser sandbox). Mechanical cleaning only. Never silently drop nulls or invent business-key dedup rules.
+3. Present visually:
+   - (a) a Markdown column-map table (column, dtype, null %, distinct count, likely meaning)
+   - (b) a proposed entities-and-grain table
+   - (c) a Mermaid `erDiagram` clearly marked `PROPOSED`
+   - (d) key / uniqueness / duplicate / orphan red flags
+4. **HARD STOP at Gate 1** — zero analysis, zero conclusions, zero answers, zero charts until Yair explicitly approves the schema, grain, and relationships.
+5. Then enforce **Gate 2**: lock the exact business question + metric definitions + `DATA_CONTEXT.md` + `ASSUMPTIONS.md`, and wait for approval before any analysis query.
+6. After analysis, enforce **Gate 3**: mandatory Adversarial Reviewer Gate before any final presentation/readout.
+
+This rule is the default for interviews and assignments. The Session Startup Protocol below is the same sequence in operational detail.
+
+---
+
 ## 1. Session Startup Protocol (Do This First)
 
 When connecting to a new dataset or analytics assignment, follow this exact sequence (details in `WORKFLOW.md`):

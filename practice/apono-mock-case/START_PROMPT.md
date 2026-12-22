@@ -3,9 +3,23 @@
 ## How to use
 1. Open Claude Code in the `analytics-hub` repo root (so it loads `CLAUDE.md`).
 2. Make sure the practice folder is in the repo at `practice/apono-mock-case/` (data in `practice/apono-mock-case/data/`).
-3. Start the 45-minute timer, then paste the block below as your first message.
+3. Start the 45-minute timer, then paste the 1-line prompt below as your first message.
 
-## Paste this into Claude (exact)
+## Default prompt (Claude Code — `CLAUDE.md` auto-loaded)
+```text
+These are the files (`practice/apono-mock-case/INTERVIEW_TASK.md` and `practice/apono-mock-case/data/flaws_cloudtrail_2019-03.csv`), help with the analysis.
+```
+`CLAUDE.md` then runs the full Gate 1–3 protocol automatically.
+
+## Quick Gate Prompts (full set in `CLAUDE_COMMANDS.md`)
+```text
+Gate 1 (schema/grain/ERD OK):  Approved, continue
+Gate 2 (lock question):        Write down the exact business question and our upfront assumptions in ASSUMPTIONS.md first. Show them to me for approval before running any analysis.
+Gate 3 (before presenting):    Switch to adversarial Reviewer Gate: try to break every conclusion (alternative explanations, Simpson's paradox, join fan-out, duplicate rows, whale/concentration skew), say what evidence would flip each answer, and wait for my approval of each challenge before building any chart or the readout.
+Stuck / reset:                 Stop. List only what you've done so far and what you assume. Wait for my instruction.
+```
+
+## Fallback prompt (claude.ai web chats if `CLAUDE.md` isn't auto-loaded)
 ```text
 This is an analytics interview practice session (Apono: cloud privileged access / JIT access). Follow CLAUDE.md and WORKFLOW.md in this repo exactly.
 
@@ -18,12 +32,4 @@ This is an analytics interview practice session (Apono: cloud privileged access 
    - a Mermaid erDiagram clearly marked as PROPOSED,
    - key / uniqueness / duplicate / orphan checks on the proposed identifiers, and any data-quality red flags you see in the profile.
 4. Then STOP at Gate 1. No analysis, no conclusions, no answers to the business questions, no charts. Wait for me to review, correct and approve the schema, grain and relationships before you continue. I approve every step.
-```
-
-## Quick Gate Prompts (full set in `CLAUDE_COMMANDS.md`)
-```text
-Gate 1 (schema/grain/ERD OK):  Approved, continue
-Gate 2 (lock question):        Write down the exact business question and our upfront assumptions in ASSUMPTIONS.md first. Show them to me for approval before running any analysis.
-Gate 3 (before presenting):    Switch to adversarial Reviewer Gate: try to break every conclusion (alternative explanations, Simpson's paradox, join fan-out, duplicate rows, whale/concentration skew), say what evidence would flip each answer, and wait for my approval of each challenge before building any chart or the readout.
-Stuck / reset:                 Stop. List only what you've done so far and what you assume. Wait for my instruction.
 ```
