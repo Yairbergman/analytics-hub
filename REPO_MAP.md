@@ -53,6 +53,7 @@ analytics-hub/
 │   └── sql-qa-checks.sql       # Extended SQL QA & zero-sum / cleanup patterns
 │
 ├── templates/
+│   ├── PRESENTATION_TEMPLATE.md # 5-slide zero-fluff executive readout blueprint
 │   ├── analysis-brief.md       # Answer-first executive readout template
 │   ├── eda-starter.py          # DuckDB + pandas EDA starter script
 │   └── metric-view-spec.md     # Databricks metric view spec & QA checklist

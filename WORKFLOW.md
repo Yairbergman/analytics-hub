@@ -155,8 +155,14 @@ Before showing anything to the interviewer, the bot switches to an **adversarial
 > **STOP: Yair approves or rejects each challenge before building the presentation.**
 
 ### Stage 8 · Executive Readout (Min 38–45)
-- Fill the presentation template (below) with approved findings only.
-- Write limitations and open questions honestly.
+- Follow `templates/PRESENTATION_TEMPLATE.md`. Build every final readout in this exact 5-slide structure:
+  1. **Executive Summary (Answer First):** 1–2 line headline + up to 4 headline KPIs + 1 concrete Recommendation callout.
+  2. **Product Journey Flowchart & Step-to-Step CVR:** horizontal Mermaid flowchart with step CVR % on every arrow + Stage | Entered | Converted | Step CVR | Cumulative CVR | Primary Drop-off Driver table.
+  3. **Metric Definitions & Hard Guardrails:** 4-column table defining Activation, Adoption, Retention, Efficiency / North Star, and Risks & Hard Guardrails.
+  4. **Findings & Segmentation (1 Chart = 1 Takeaway):** mandatory Segment × Dimension heatmap + segment table; cohort retention curve; concentration / friction ranking; mix / composition breakdown.
+  5. **Prioritized Recommendation, Rollout Plan & Caveats:** Impact × Effort 2×2; upside vs. risks; Action table with #1 emphasized; 30 / 60 / 90-day plan; Reviewer Gate caveats.
+- **Zero-fluff rule:** answer first; findings only — no filler paragraphs, no methodology essays, no meta-commentary. 1 chart = 1 crisp headline takeaway with exact numbers. Max 1–2 short lines per card/slide. Define domain/cloud jargon in plain English on first use. Neutral text + at most 2–3 chart colors. Never show blended averages without a segment cut when segments diverge.
+- Use approved findings only. Write limitations honestly on Slide 5.
 
 > **STOP: Yair does a final review of every number and claim before presenting.**
 
@@ -164,16 +170,17 @@ Before showing anything to the interviewer, the bot switches to an **adversarial
 
 ## Presentation workflow (45-min readout)
 
-1. **Collect examples.** Yair uploads presentations or dashboards he likes.
-2. **Analyze style.** For each example, note: layout and structure, color palette, chart types, typography, density, how numbers are highlighted.
-3. **Ask Yair's UI preference** (e.g. Looker-style dashboard vs. simple slide deck) and adapt the template to it.
-4. **Build the reusable template** with these sections:
-   1. **Executive Summary**: the answer in 2–3 sentences.
-   2. **Problem Definition**: the approved business question, scope, population and time window.
-   3. **Brief Methodology**: data used, cleaning, grain and joins (can reuse the ERD visual), assumptions.
-   4. **3–5 Findings with Numbers**: each finding tied to a verified script or query (name the file).
-   5. **One Concrete Recommendation**: specific action, expected impact as low / base / high, and how to measure it.
-5. Yair reviews the template and the content before the readout.
+Every final readout uses `templates/PRESENTATION_TEMPLATE.md`. Do not invent a new structure.
+
+1. Confirm Reviewer Gate is approved.
+2. Fill the **5 slides** in `templates/PRESENTATION_TEMPLATE.md` with approved findings only:
+   1. **Executive Summary (Answer First)**
+   2. **Product Journey Flowchart & Step-to-Step CVR**
+   3. **Metric Definitions & Hard Guardrails**
+   4. **Findings & Segmentation (1 Chart = 1 Takeaway)** — mandatory segmentation cut
+   5. **Prioritized Recommendation, Rollout Plan & Caveats**
+3. Apply the **zero-fluff rule** on every slide: answer first; findings only; 1 chart = 1 numbered takeaway; max 1–2 short lines per card/slide.
+4. Yair reviews every number and claim before the readout.
 
 ---
 
@@ -190,4 +197,4 @@ Before showing anything to the interviewer, the bot switches to an **adversarial
 - [ ] QA gate passed; facts separated from hypotheses
 - [ ] Visuals built from approved findings
 - [ ] **Reviewer Gate passed** (alternative explanations, paradox checks, what flips the answer) → **Yair approved/rejected each challenge**
-- [ ] Findings approved → executive readout assembled → final review
+- [ ] Findings approved → 5-slide executive readout assembled from `templates/PRESENTATION_TEMPLATE.md` (zero fluff) → final review

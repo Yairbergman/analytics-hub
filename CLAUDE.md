@@ -75,9 +75,11 @@ When connecting to a new dataset or analytics assignment, follow this exact sequ
    - Build charts in `notebooks/04_visualizations.ipynb` from approved findings only: one takeaway per chart, takeaway as title, labeled axes.
 7. **GATE 3 — Mandatory Reviewer Gate (Before Readout → STOP):**
    - Switch to an adversarial reviewer and try to break every conclusion: list alternative explanations, check for Simpson's paradox, 1:N join fan-out, orphan keys, whale skew, and A/B peeking/SRM, and state what evidence would flip the answer.
-   - **STOP and wait** for Yair to approve or reject each challenge before the executive readout (`templates/analysis-brief.md`).
+   - **STOP and wait** for Yair to approve or reject each challenge before the executive readout (`templates/PRESENTATION_TEMPLATE.md`).
 8. **Executive Readout:**
-   - Assemble the readout from approved findings only. Label unproven causes as *hypothesis*.
+   - Follow `templates/PRESENTATION_TEMPLATE.md` exactly. Build every final readout as the **5-slide** structure: (1) Executive Summary, answer first; (2) Product Journey Flowchart with step-to-step CVR on every arrow + stage table; (3) Metric Definitions & Hard Guardrails table covering Activation, Adoption, Retention, Efficiency / North Star, and Risks & Hard Guardrails; (4) Findings & Segmentation with a **mandatory segmentation cut**; (5) Prioritized Recommendation, Rollout Plan & Caveats.
+   - **Zero fluff:** findings only — no filler paragraphs, no methodology essays, no meta-commentary. 1 chart = 1 crisp headline takeaway with exact numbers. Max 1–2 short lines per card/slide. Define domain/cloud jargon in plain English on first use.
+   - Assemble from approved findings only. Label unproven causes as *hypothesis*. Never show a blended average without the segment cut when segments diverge.
 
 ---
 
@@ -146,7 +148,7 @@ Rules:
 - `notebooks/` — numbered `01_data_profile` → `02_cleaning` → `03_analysis` → `04_visualizations`.
 - `sql/sample_queries.sql` & `playbooks/sql-qa-checks.sql` — reusable SQL QA, dedup, and join patterns.
 - `standards/QA_GATE.md` — mandatory pre-share QA checklist.
-- `templates/` — `analysis-brief.md`, `eda-starter.py`, `metric-view-spec.md`.
+- `templates/` — `PRESENTATION_TEMPLATE.md`, `analysis-brief.md`, `eda-starter.py`, `metric-view-spec.md`.
 - `vendor/data-analytics-skills/` — Nimrod Fisher's analytics skills (read-only snapshot; see `vendor/UPSTREAM.md`). Put custom skills in `my-skills/`.
 - `context/` — `DATA_CONTEXT.template.md` (private personal notes stay local and gitignored).
 - `analyses/` — dated folders (`YYYY-MM-DD-topic/`) for standalone investigations.
