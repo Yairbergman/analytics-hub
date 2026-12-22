@@ -4,12 +4,38 @@ Step-by-step runbook for a timed data analytics interview. Goal: show **how Yair
 
 ---
 
+## Visible Step Progress Bar (EVERY reply)
+
+Print this compact **Progress Bar** at the top of **every single message** so Yair always knows where he is in the 45-minute flow.
+
+Exact 8 stages:
+
+1. `Data Mapping`
+2. `Data Cleanup`
+3. `ERD & Grain Gate` (STOP)
+4. `Business Question & Metrics` (STOP)
+5. `Targeted Analysis`
+6. `Visuals`
+7. `Reviewer Gate` (STOP)
+8. `Executive Readout`
+
+Template:
+
+```text
+Progress: [██░░░░░░] 2/8 — Current: Data Cleanup
+✅ 1. Data Mapping | 🔄 2. Data Cleanup | ⬜ 3. ERD & Grain Gate | ⬜ 4. Question & Metrics | ⬜ 5. Analysis | ⬜ 6. Visuals | ⬜ 7. Reviewer Gate | ⬜ 8. Readout
+```
+
+Markers: `✅` completed, `🔄` current, `⬜` not started. Fill one `█` per completed stage (8 blocks total). After a STOP gate, keep the current stage at `🔄` until Yair approves.
+
+---
+
 ## Core principle: separation of concerns
 
 | Who | What | Why |
 |---|---|---|
 | **Bot, autonomous** (cheap to verify) | Load the data, basic profiling (`scripts/load_and_profile.py`, `notebooks/01_data_profile.ipynb`), mechanical cleaning (`notebooks/02_cleaning.ipynb`: snake_case, trim whitespace, drop exact duplicates) | Output is printed and can be checked in seconds |
-| **Human-in-the-loop gates** (bot **proposes**, never decides) | ERD and entity / grain identification, 1:N and M:N relationship mapping, business question formulation, **any analytical claim** | These shape the whole analysis; a wrong assumption here breaks everything after it |
+| **Human-in-the-loop gates** (bot **proposes**, never decides) | ERD and entity / grain identification, 1:N and M:N relationship mapping, business question formulation, **any analytical claim**, and any business-rule data fix | These shape the whole analysis; a wrong assumption here breaks everything after it |
 
 At every gate the bot:
 1. Shows a **proposal** with the evidence behind it (counts, sample rows, query used).
@@ -20,27 +46,42 @@ The bot never:
 - decides the grain, keys or relationships on its own;
 - writes or runs analysis queries before the business question is signed off;
 - states a finding, cause or number that is not produced by a saved, rerunnable query or script;
-- fills gaps with guesses. If something is unknown, it says "unknown" and asks.
+- fills gaps with guesses. If something is unknown, it says "unknown" and asks;
+- applies a business-rule fix (deduping, dropping rows, filling nulls) until Yair approves the action item.
 
 ---
 
 ## Visual workflow from minute one
 
-Every gate produces something Yair can look at and reason over on screen:
+Every gate produces something Yair can look at and reason over on screen. **Table Map first.**
 
-1. **Column map table** (Markdown), one row per column:
+1. **Table Map** — one clean Markdown table **per source table/file**. Put the row count and column count in the header.
 
-| Table | Column | Type | Example values | Null % | Distinct | Proposed role (PK / FK / attribute / measure / timestamp) | Confidence |
-|---|---|---|---|---|---|---|---|
-| _..._ | _..._ | _..._ | _..._ | _..._ | _..._ | _..._ | high / med / low |
+| Column | Plain-English Meaning | Type | Null % | Distinct | Unique or Multiple Rows? |
+|---|---|---|---|---|---|
+| _..._ | _..._ | _..._ | _..._ | _..._ | `Unique (1:1)` or `Multiple rows (1:N)` |
 
-2. **Proposed entities and grain**:
+Rules for the Table Map:
+- **Never use unexplained domain/cloud jargon.** Define terms on first use. Example: `Principal` = "the actor/who: human user, role, or service making the call".
+- `Unique or Multiple Rows?` must be scannable in 2 seconds:
+  - **`Unique (1:1)`** — one value per row, candidate primary key.
+  - **`Multiple rows (1:N)`** — repeats across rows, e.g. `12 distinct / 17,916 rows`.
+
+2. **Issues & Proposed Action Items** — whenever a data-quality issue is flagged (duplicates, nulls, orphan keys, type mismatches, timezone issues, outliers, etc.), do not only report the symptom:
+
+| Issue | Evidence (exact count/%) | Suggested Action Item (with options if ambiguous) | Needs Approval? |
+|---|---|---|---|
+| _..._ | _..._ | _..._ | Yes / No |
+
+Business-rule fixes wait for Yair's approval of the chosen action item.
+
+3. **Proposed entities and grain**:
 
 | Proposed entity | Source table(s) | Proposed grain (one row = ...) | Candidate key | Evidence |
 |---|---|---|---|---|
 | _..._ | _..._ | _..._ | _..._ | _e.g. rows = distinct key_ |
 
-3. **Proposed relationships** as a Mermaid ERD (label each as proposal until approved):
+4. **Proposed relationships** as a Mermaid ERD (label each as proposal until approved):
 
 ```mermaid
 erDiagram
@@ -57,7 +98,7 @@ erDiagram
     }
 ```
 
-4. **Relationship checks** behind each proposed edge: match rate of the FK, share of unmapped keys, and whether joining changes the row count (fan-out). Use `sql/sample_queries.sql` (unmapped keys, unique ID checks, LEFT JOIN keeping zero-activity entities).
+5. **Relationship checks** behind each proposed edge: match rate of the FK, share of unmapped keys, and whether joining changes the row count (fan-out). Use `sql/sample_queries.sql` (unmapped keys, unique ID checks, LEFT JOIN keeping zero-activity entities).
 
 Keep these visuals in the notebook or a markdown file in the analysis folder so the reasoning path stays visible during the presentation.
 
@@ -65,36 +106,47 @@ Keep these visuals in the notebook or a markdown file in the analysis folder so 
 
 ## 45-minute analysis runbook
 
-### Min 0–5 · Load & Profile (autonomous)
+### Stage 1 · Data Mapping (Min 0–5)
 - Put the file in `data/raw/`.
 - Run `python3 scripts/load_and_profile.py data/raw/<file>.csv` (add `--id-col` if known).
 - Optionally run `notebooks/01_data_profile.ipynb`.
-- Output to review: shape, dtypes, nulls, exact duplicates, unique ID check.
-- Mechanical cleaning only: `notebooks/02_cleaning.ipynb` → `data/cleaned/`. Any judgment call (dropping rows, filling nulls, dedup rule per ID) is proposed, not applied silently.
+- Show the **Table Map first**: one Markdown table per source table/file, with row count and column count in the header.
+- Required columns: `Column`, `Plain-English Meaning`, `Type`, `Null %`, `Distinct`, `Unique or Multiple Rows?`.
+- Flag every data-quality issue in the **Issues & Proposed Action Items** table.
 
-### Min 5–12 · Visual Schema & ERD Gate
-- Bot proposes: column map table, entities and grain, keys, 1:N / M:N relationships, Mermaid `erDiagram`, with evidence per proposal.
+### Stage 2 · Data Cleanup
+- Mechanical cleaning only: `notebooks/02_cleaning.ipynb` → `data/cleaned/` (`snake_case`, trim whitespace, drop exact duplicate rows).
+- Any judgment call (dropping rows, filling nulls, dedup rule per ID) is a proposed action item, not applied silently.
+- Output to review: shape, dtypes, nulls, exact duplicates, unique ID check, and the Issues table with suggested actions.
+
+### Stage 3 · ERD & Grain Gate (Min 5–12)
+- Bot proposes: Table Map (if not already approved), entities and grain, keys, 1:N / M:N relationships, Mermaid `erDiagram`, with evidence per proposal.
 - Yair reviews and corrects.
 
 > **STOP: Yair approves the schema, grain and relationships before moving on.**
 
-### Min 12–17 · Business Question & Assumptions Gate
+### Stage 4 · Business Question & Metrics (Min 12–17)
 - Write the business question in one sentence: *who* decides *what*, based on *which metric*.
 - Write it at the top of `README.md` and in `ASSUMPTIONS.md`.
 - Fill `ASSUMPTIONS.md`: population & denominator, time window & grain, metric definitions, cleaning rules, hypotheses vs. evidence, low / base / high.
+- Fill `DATA_CONTEXT.md` once (tables, grain, join keys, approved metric definitions, known gotchas).
 - Agree on 2–4 targeted questions that answer the business question. **No ad-hoc exploration before sign-off.**
 
 > **STOP: Yair approves the business question and assumptions before any analysis query runs.**
 
-### Min 17–33 · Targeted Analysis & QA Gate
+### Stage 5 · Targeted Analysis (Min 17–33)
 - Run only the agreed questions (`notebooks/03_analysis.ipynb`, `sql/`): headline metrics, segment breakdowns, concentration check, low / base / high impact range.
 - Every number comes from a saved query or script.
 - QA each result with `standards/QA_GATE.md`: join fan-out, one denominator, same population across cuts, top accounts' share, reconcile one slice with raw data.
 - Bot presents each result as: **observation (number + source)** → **interpretation (labeled hypothesis if not proven)** → **open questions**.
 
-> **STOP: Yair approves each finding before moving to the Reviewer Gate.**
+> **STOP: Yair approves each finding before moving to Visuals.**
 
-### Min 33–38 · Reviewer Gate (Mandatory Pre-Presentation Challenge)
+### Stage 6 · Visuals
+- Build charts in `notebooks/04_visualizations.ipynb`: one takeaway per chart, takeaway as title, labeled axes.
+- Use approved findings only.
+
+### Stage 7 · Reviewer Gate (Min 33–38, Mandatory Pre-Presentation Challenge)
 Before showing anything to the interviewer, the bot switches to an **adversarial reviewer** (mirroring what a sharp interviewer will ask) and tries to break every conclusion:
 1. **Alternative explanations:** list plausible confounders (mix shift, self-selection, seasonality, logging change, top-account skew).
 2. **Paradox & trap check (`BASE_CASES.md`):** explicitly check for Simpson's paradox, 1:N join fan-out, orphan keys dropped by `INNER JOIN`, outlier/whale distortion, and A/B peeking or SRM.
@@ -102,8 +154,7 @@ Before showing anything to the interviewer, the bot switches to an **adversarial
 
 > **STOP: Yair approves or rejects each challenge before building the presentation.**
 
-### Min 38–45 · Presentation Assembly
-- Build charts in `notebooks/04_visualizations.ipynb`: one takeaway per chart, takeaway as title, labeled axes.
+### Stage 8 · Executive Readout (Min 38–45)
 - Fill the presentation template (below) with approved findings only.
 - Write limitations and open questions honestly.
 
@@ -128,11 +179,15 @@ Before showing anything to the interviewer, the bot switches to an **adversarial
 
 ## Quick checklist under pressure
 
-- [ ] Data profiled; issues noted
-- [ ] Column map + ERD shown → **Yair approved**
+- [ ] Progress Bar printed on every reply
+- [ ] Table Map shown first (one table per source file; Unique vs Multiple rows per column)
+- [ ] Data-quality issues listed with suggested action items → **Yair approved any business-rule fix**
+- [ ] Data profiled; mechanical cleaning only
+- [ ] Table Map + ERD shown → **Yair approved**
 - [ ] Business question written down + `ASSUMPTIONS.md` filled → **Yair approved**
 - [ ] Only targeted analyses run; every number traceable
 - [ ] `DATA_CONTEXT.md` filled once (tables, grain, keys, metrics, gotchas)
 - [ ] QA gate passed; facts separated from hypotheses
+- [ ] Visuals built from approved findings
 - [ ] **Reviewer Gate passed** (alternative explanations, paradox checks, what flips the answer) → **Yair approved/rejected each challenge**
-- [ ] Findings approved → presentation assembled → final review
+- [ ] Findings approved → executive readout assembled → final review
