@@ -4,12 +4,12 @@ The one page to keep open during a case. The bot does the mechanical work and pr
 
 | Min | Step | Output | Gate |
 |---|---|---|---|
-| 0–5 | Load, profile, mechanical cleaning | Printed profile, `data/cleaned/` | none |
+| 0–5 | Load, profile, mechanical cleaning | Quick brief, table map, `data/cleaned/` | Row changes only |
 | 5–12 | Schema, grain, relationships | Column map, ERD, `DATA_CONTEXT.md` | **STOP 1** |
 | 12–17 | Business question, assumptions | `ASSUMPTIONS.md` | **STOP 2** |
 | 17–33 | Targeted analysis and QA | `sql/`, `notebooks/03_analysis.ipynb` | **STOP 3**, per finding |
 | 33–38 | Reviewer challenge | List of challenges and what would flip each answer | **STOP 4** |
-| 38–45 | Charts and readout | `notebooks/04_visualizations.ipynb`, brief | **STOP 5**, final read |
+| 38–45 | Charts and readout | `notebooks/04_visualizations.ipynb`, 5-slide readout | **STOP 5**, final read |
 
 At every stop the bot shows the proposal with its evidence (counts, sample rows, query), lists what is uncertain, and waits.
 
@@ -20,18 +20,30 @@ python3 scripts/load_and_profile.py data/raw/<file>.csv --id-col <id_column>
 ```
 
 - Check shape, types, nulls, exact duplicates and the unique ID.
-- Allowed without asking: snake_case names, trimmed text, exact duplicate rows dropped.
-- Anything else (filling nulls, dropping rows, a dedup rule per ID) is proposed first.
+- Allowed without asking: snake_case names and trimmed text.
+- Anything else (exact duplicate rows, filling nulls, dropping rows, a dedup rule per ID) is proposed first. Once Yair approves dropping exact duplicates, rerun with `--drop-duplicates`.
+
+Then show, in this order:
+
+1. **Quick brief.** One plain line per file (name, what it is, rows × columns, or the document type), then a short bullet per question or deliverable in the task. Don't answer them yet. With no question file, say the question gets defined at STOP 2.
+2. **Table map.** One table per file, with rows × columns in the header. Define jargon on first use.
+
+| Column | Plain-English meaning | Type | Null % | Distinct | Unique or multiple rows? |
+|---|---|---|---|---|---|
+| _..._ | _..._ | _..._ | _..._ | _..._ | `Unique (1:1)` or `Multiple rows (1:N)` |
+
+3. **Clean now.** True data bugs only: exact duplicates, corrupt rows, broken dates or types, impossible values. Issue, evidence with a count, suggested fix. Ask before changing data.
+4. **Notes for later.** One-line bullets on metric and domain choices (blank optional columns, internal rows, which ID to group by). No approval needed now. Come back to the ones that matter after STOP 2.
 
 **Paste to start:**
 ```text
-This is an analytics interview task. Read the question file and the data structure, run a basic profile, and show me the columns and proposed relationships between tables. No analysis yet, no conclusions. I approve every step before you continue.
+These are the files, help with the analysis.
 ```
 
 ## 5–12 · Schema and grain → STOP 1
 
 The bot shows four things:
-1. **Column map:** table, column, type, example values, null %, distinct, proposed role (PK / FK / attribute / measure / timestamp), confidence.
+1. **Column roles**, added to the table map: PK / FK / attribute / measure / timestamp, and confidence.
 2. **Entities and grain:** entity, source table, "one row = ...", candidate key, evidence.
 3. **Proposed ERD** in Mermaid, marked as proposed:
 
@@ -57,6 +69,7 @@ Once approved, fill `DATA_CONTEXT.md`.
 
 - One sentence: *who* decides *what*, based on *which metric*.
 - In `ASSUMPTIONS.md`: population, denominator, time window, metric definitions, cleaning rules, hypotheses.
+- Go back to the notes for later that affect this question.
 - Agree on 2–4 targeted questions. No analysis query runs before sign-off.
 
 **Paste to lock it:**
@@ -91,14 +104,19 @@ Switch to adversarial reviewer. Try to break every conclusion, say what evidence
 
 - Use the `hub-charts` skill for every chart.
 - One takeaway per chart, written as the title. Labeled axes, sample size in the subtitle.
-- Fill `templates/analysis-brief.md` with approved findings only, in this order: answer, problem, method, 3–5 findings with numbers, one recommendation with a low / base / high range, limitations.
+- Fill the 5 slides in `templates/PRESENTATION_TEMPLATE.md` with approved findings only. For a written summary instead, use `templates/analysis-brief.md`.
+- Never show a blended average without the segment cut when segments disagree.
 - If Yair has a deck or dashboard he likes, match its style. Ask whether he wants slides or a dashboard.
 
 **Paste for charts:**
 ```text
 The numbers are verified. Build the first chart in notebooks/04_visualizations.ipynb: one clear takeaway in the title, labeled axes, exact sample size/denominator in the subtitle, and no extra clutter.
 ```
-**Paste for the summary:**
+**Paste for the readout:**
+```text
+Draft the 5-slide executive readout from templates/PRESENTATION_TEMPLATE.md using approved findings only. Answer first. Include the journey flowchart with step-to-step CVR, Activation/Adoption/Retention/Guardrails, a mandatory segmentation cut, and caveats. Label any unproven cause as a hypothesis.
+```
+**Paste for a written summary:**
 ```text
 Draft the executive summary from our verified findings only: problem definition, brief methodology, 3–5 findings with exact numbers (each linked to its query/script), key limitations, and one concrete recommendation. Label any unproven cause as a hypothesis.
 ```

@@ -8,7 +8,8 @@ Usage:
 
 Profile: shape, dtypes, null counts (%), exact duplicate rows, unique ID check.
 Cleaning: snake_case column names, strip whitespace in text columns,
-drop exact duplicate rows, write <stem>_cleaned.csv to the output dir.
+write <stem>_cleaned.csv to the output dir. Exact duplicate rows are reported and kept,
+unless --drop-duplicates is passed (after Yair approves).
 
 IDs are kept as text (see load_csv), so leading zeros and long IDs survive.
 The notebooks import load_csv and to_snake_case from this file.
@@ -125,7 +126,7 @@ def profile(df: pd.DataFrame, id_col):
     print()
 
 
-def clean(df: pd.DataFrame):
+def clean(df: pd.DataFrame, drop_duplicates=False):
     out = df.copy()
     before_cols = list(out.columns)
     out.columns = make_unique([to_snake_case(c) for c in out.columns])
@@ -139,7 +140,9 @@ def clean(df: pd.DataFrame):
         stripped += int((before.fillna("\0") != out[c].fillna("\0")).sum())
 
     rows_before = len(out)
-    out = out.drop_duplicates().reset_index(drop=True)
+    dups = int(out.duplicated().sum())
+    if drop_duplicates:
+        out = out.drop_duplicates().reset_index(drop=True)
     removed = rows_before - len(out)
 
     print("=" * 60)
@@ -147,7 +150,7 @@ def clean(df: pd.DataFrame):
     print("=" * 60)
     print(f"Columns renamed to snake_case: {renamed}")
     print(f"Text cells trimmed / blank -> missing: {stripped:,}")
-    print(f"Exact duplicate rows dropped: {removed:,}")
+    print(f"Exact duplicate rows after trimming: {dups:,} ({'dropped' if drop_duplicates else 'kept, ask before dropping'})")
     print(f"Rows: {rows_before:,} -> {len(out):,}")
     return out
 
@@ -158,6 +161,8 @@ def main(argv=None):
     parser.add_argument("--id-col", help="ID column to check for uniqueness (after snake_case)")
     parser.add_argument("--output-dir", default=str(REPO_ROOT / "data" / "cleaned"),
                         help="Where to write <stem>_cleaned.csv (default: data/cleaned)")
+    parser.add_argument("--drop-duplicates", action="store_true",
+                        help="Drop exact duplicate rows (only after approval)")
     args = parser.parse_args(argv)
 
     path = Path(args.csv_path)
@@ -181,7 +186,7 @@ def main(argv=None):
         print(f"ID column ({source}): {id_col}")
 
     profile(prof, id_col)
-    cleaned = clean(df)
+    cleaned = clean(df, args.drop_duplicates)
 
     out_dir = Path(args.output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)

@@ -1,29 +1,20 @@
-# START_PROMPT — Apono practice session in `analytics-hub`
+# START_PROMPT: Apono practice session
 
 ## How to use
 1. Open Claude Code in the `analytics-hub` repo root (so it loads `CLAUDE.md`).
-2. Make sure the practice folder is in the repo at `practice/apono-mock-case/` (data in `practice/apono-mock-case/data/`). The CSV is not in git: on a fresh clone, rebuild it with the script in `SOURCE.md` before starting the timer.
-3. Start the 45-minute timer, then paste the block below as your first message.
+2. The CSV is not in git. On a fresh clone, rebuild it into `practice/apono-mock-case/data/` with the script in `SOURCE.md` before starting the timer.
+3. Start the 45-minute timer, then paste the prompt below.
 
-## Paste this into Claude (exact)
+## Prompt
 ```text
-This is an analytics interview practice session (Apono: cloud privileged access / JIT access). Follow CLAUDE.md and RUNBOOK.md in this repo exactly.
-
-1. Read CLAUDE.md, RUNBOOK.md and practice/apono-mock-case/INTERVIEW_TASK.md. Also read practice/apono-mock-case/SOURCE.md for the column definitions only.
-2. Profile everything in practice/apono-mock-case/data/ by running: python3 scripts/load_and_profile.py practice/apono-mock-case/data/flaws_cloudtrail_2019-03.csv
-   (mechanical cleaning only; write cleaned output to data/cleaned/; never silently drop nulls and never decide a business-key dedup rule yourself - flag it for me).
-3. Show me, visually:
-   - a Markdown column-map table (column, dtype, null %, distinct count, what it likely means),
-   - a proposed entities-and-grain table (what one row represents, and any entities that could be derived from the columns, such as identity/principal, session, service/API action),
-   - a Mermaid erDiagram clearly marked as PROPOSED,
-   - key / uniqueness / duplicate / orphan checks on the proposed identifiers, and any data-quality red flags you see in the profile.
-4. Then stop at STOP 1 in the runbook. No analysis, no conclusions, no answers to the business questions, no charts. Wait for me to review, correct and approve the schema, grain and relationships before you continue. I approve every step.
+These are the files (`practice/apono-mock-case/INTERVIEW_TASK.md` and `practice/apono-mock-case/data/flaws_cloudtrail_2019-03.csv`), help with the analysis.
 ```
+`CLAUDE.md` and `RUNBOOK.md` take it from there and stop at STOP 1. Read `SOURCE.md` for column definitions only.
 
-## Quick Gate Prompts (full set in `RUNBOOK.md`)
+The prompts for each stop are in `RUNBOOK.md`.
+
+## Where `CLAUDE.md` is not loaded (claude.ai)
+Attach `CLAUDE.md`, `RUNBOOK.md`, the task and the data, then paste:
 ```text
-STOP 1 (schema/grain/ERD OK):  Approved, continue
-STOP 2 (lock question):        Write down the exact business question and our upfront assumptions in ASSUMPTIONS.md first. Show them to me for approval before running any analysis.
-STOP 4 (before presenting):    Switch to adversarial Reviewer Gate: try to break every conclusion (alternative explanations, Simpson's paradox, join fan-out, duplicate rows, whale/concentration skew), say what evidence would flip each answer, and wait for my approval of each challenge before building any chart or the readout.
-Stuck / reset:                 Stop. List only what you've done so far and what you assume. Wait for my instruction.
+This is an analytics interview practice session. Follow the attached CLAUDE.md and RUNBOOK.md exactly. Start with the quick brief and table map, stop at STOP 1, and wait for my approval.
 ```
