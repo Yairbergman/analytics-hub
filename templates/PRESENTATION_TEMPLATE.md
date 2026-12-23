@@ -1,114 +1,119 @@
-# Executive Presentation Template — 5-Slide Zero-Fluff Readout
+# Executive Presentation Template — 5-Slide Visual Readout
 
 Use this file for **every** final readout. Copy the five slides, fill them with approved findings only, and delete unused placeholders. Do not add slides, methodology essays, or extra sections.
 
 ---
 
-## Strict Zero-Fluff Rules
+## Hard rules
 
-These rules are mandatory on every slide, card, chart, and table.
+1. **Answer first.** Lead with the decision-changing number. Findings only.
+2. **Visual-first.** Every Findings and Recommendation slide includes a `hub-charts` chart or a compact diagram. Title = takeaway with the exact number. Subtitle = population, denominator, time window, `n`.
+3. **Match the chart to the insight.** Vary types across the deck. See the picker below.
+4. **Text cap.** Zero prose paragraphs. Per slide: max 3–4 short bullets (≤ 10 words each) **or** a compact summary table (max 5 rows, 2–5 word cells). Caveats: max 3 one-liners (≤ 10 words each).
+5. **Define jargon on first use.** Example: `Activation` = first value action.
+6. **Neutral text + at most 2–3 chart colors.** 1 highlight accent, muted rest, thin gray line for SLA / target / baseline.
+7. **Segment cut before any blended average** when segments diverge. Check Simpson's paradox.
 
-1. **Answer first; findings only.** Lead with the decision-changing answer. No filler paragraphs, no methodology essays, no meta-commentary ("this analysis shows…", "we looked at…", "as discussed above").
-2. **1 chart = 1 crisp headline takeaway with exact numbers.** The chart title *is* the takeaway. Put the denominator, population, and time window in the subtitle. No chart without a number.
-3. **Max 1–2 short lines per card/slide.** Define any domain/cloud jargon in plain English on first use (example: `Activation` = "the user completed the first value action").
-4. **Neutral text + at most 2–3 chart colors.** Use **1 highlight accent** for the finding, **muted neutral** for the rest, and a **thin gray line** for SLA / target / baseline (dashed means an unfinished period). No rainbow palettes, no decorative color.
-5. **Never show blended averages without a segment cut when segments diverge.** Always check Simpson's paradox before a blended number appears on a slide. If segments disagree, the segment cut is the finding; the blend is supporting context only.
-
-Additional hard constraints:
+Also:
 
 - Every number traces to a rerunnable script or query. If unknown, write `unknown`.
 - Unproven causes are labeled *hypothesis*. Impact is **low / base / high**; estimates are marked *estimate*.
 - After Reviewer Gate, only approved findings go on the slides.
 
+### Chart picker (`hub-charts`)
+
+| Insight | Chart |
+|---|---|
+| Journey CVR / biggest leak | `funnel` |
+| Segment × dimension gap | segment heatmap |
+| Retention by cohort | `cohort_heatmap` |
+| Impact sizing / bridge to target | `waterfall` |
+| Multi-metric comparison | `three_axis` or `bands` |
+| Experiment / lift | `lift_ci` |
+| Concentration / ranking | `hbars` |
+| One group vs others or a target | `trend` |
+
+Draw with `my-skills/hub-charts/`. For a segment heatmap, call `hc.use()` and plot with colours from `hc.C`.
+
 ---
 
-## The 5-Slide Executive Readout Blueprint
+## The 5-Slide Blueprint
 
 Fill in this order. Do not reorder. Do not insert methodology, data-cleaning, or ERD slides.
 
 | Slide | Job | Must contain |
 |---|---|---|
-| 1 | Answer first | 1–2 line headline + up to 4 KPIs + 1 Recommendation callout |
-| 2 | Where users drop | Horizontal journey flowchart with step CVR on every arrow + stage table |
-| 3 | What we measure | 4-column guardrail table: Activation, Adoption, Retention, Efficiency / North Star, Risks & Hard Guardrails |
-| 4 | What the cuts show | Mandatory segmentation heatmap + segment table; cohort retention; concentration ranking; mix breakdown |
-| 5 | What to do | Impact × Effort 2×2; upside vs. risks; action table; 30/60/90 plan; reviewer caveats |
+| 1 | Answer first | 1-line headline + up to 4 KPIs + 1 Recommendation callout |
+| 2 | Where users drop | `funnel` with step CVR + compact stage table (max 5 rows) |
+| 3 | What we measure | Compact 4-column guardrail table |
+| 4 | What the cuts show | Segment heatmap + 1 other matched chart + compact segment table |
+| 5 | What to do | Impact × Effort 2×2 **or** `waterfall` + short action / rollout table + 3 caveats |
 
 ---
 
 ### Slide 1 — Executive Summary (Answer First)
 
-**Headline (1–2 lines):**
+**Headline (1 line):**
 > `<Answer the business question with the headline number, denominator, and time window.>`
 
 **Headline KPIs (max 4):**
 
-| KPI | Current | vs. Target / Baseline | One-line meaning |
+| KPI | Current | vs. Target | Meaning |
 |---|---|---|---|
-| `<Activation CVR>` | `<x.x%>` | `<+/- y.y pp>` | `<plain English>` |
-| `<Adoption>` | `<x.x%>` | `<+/- y.y pp>` | `<plain English>` |
-| `<Retention>` | `<x.x%>` | `<+/- y.y pp>` | `<plain English>` |
-| `<North Star / Efficiency>` | `<value>` | `<+/- delta>` | `<plain English>` |
+| `<Activation>` | `<x.x%>` | `<+/- y.y pp>` | `<2–5 words>` |
+| `<Adoption>` | `<x.x%>` | `<+/- y.y pp>` | `<2–5 words>` |
+| `<Retention>` | `<x.x%>` | `<+/- y.y pp>` | `<2–5 words>` |
+| `<North Star>` | `<value>` | `<+/- delta>` | `<2–5 words>` |
 
-**Recommendation callout (1 concrete action):**
-> **Do this:** `<specific action>` · **Expected impact:** `<low / base / high>` · **Measure:** `<metric + window>`
+**Recommendation callout (1 line):**
+> **Do this:** `<action>` · **Impact:** `<low / base / high>` · **Measure:** `<metric + window>`
 
 Copy-ready Markdown:
 
 ```markdown
 # Slide 1 — Executive Summary
 
-> **<Headline answer in 1–2 lines, with exact numbers.>**
+> **<Headline answer in 1 line, with exact numbers.>**
 
-| KPI | Current | vs. Target / Baseline | Meaning |
+| KPI | Current | vs. Target | Meaning |
 |---|---|---|---|
 | Activation | | | |
 | Adoption | | | |
 | Retention | | | |
 | North Star | | | |
 
-> **Recommendation:** <one concrete action> · Impact: low / base / high · Measure: <metric + window>
+> **Recommendation:** <action> · Impact: low / base / high · Measure: <metric + window>
 ```
 
 ---
 
-### Slide 2 — Product Journey Flowchart & Step-to-Step CVR
+### Slide 2 — Journey Funnel & Step CVR
 
-Show the end-to-end user/product flow left to right. Put **step CVR % on every arrow**. Pair the flowchart with the compact stage table. Adapt stage names to the approved product flow; keep the drop-off branch.
+Primary visual: `hub-charts` `funnel`. Title = the biggest leak, with the exact step CVR.
 
-**Copy-ready Mermaid (horizontal):**
+Optional compact Mermaid (step CVR on every arrow) if the funnel image is not ready:
 
 ```mermaid
 flowchart LR
-    A["Signup<br/>n = <N0>"] -->|"CVR <p1>%"| B["Terms / SSO<br/>n = <N1>"]
-    B -->|"CVR <p2>%"| C["Setup<br/>n = <N2>"]
-    C -->|"CVR <p3>%"| D["First Action<br/>n = <N3>"]
-    D -->|"CVR <p4>%"| E["Activation<br/>n = <N4>"]
-    E -->|"CVR <p5>%"| F["Retention<br/>n = <N5>"]
-    A -.->|"Drop-off <d1>%"| X["Drop-off"]
-    B -.->|"Drop-off <d2>%"| X
-    C -.->|"Drop-off <d3>%"| X
-    D -.->|"Drop-off <d4>%"| X
-    E -.->|"Drop-off <d5>%"| X
+    A["Signup<br/>n = <N0>"] -->|"CVR <p1>%"| B["Setup<br/>n = <N1>"]
+    B -->|"CVR <p2>%"| C["First Action<br/>n = <N2>"]
+    C -->|"CVR <p3>%"| D["Activation<br/>n = <N3>"]
 ```
 
-**Stage table:**
+**Stage table (max 5 rows):**
 
-| Stage | Entered | Converted | Step CVR | Cumulative CVR | Primary Drop-off Driver |
-|---|---|---|---|---|---|
-| Signup | | — | — | 100% | |
-| Terms / SSO | | | | | |
-| Setup | | | | | |
-| First Action | | | | | |
-| Activation | | | | | |
-| Retention | | | | | |
+| Stage | Entered | Step CVR | Drop driver |
+|---|---|---|---|
+| Signup | | — | — |
+| Setup | | | |
+| First Action | | | |
+| Activation | | | |
 
-Rules for this slide:
+Rules:
 
-- Step CVR = Converted ÷ Entered at that stage. Name the denominator.
-- Cumulative CVR = Converted at that stage ÷ Signup (or the approved journey start).
-- Primary Drop-off Driver is a finding with a number, or `unknown`. Label causes as *hypothesis* unless proven.
-- Chart/flow title = the single biggest leak, with the exact CVR.
+- Step CVR = Converted ÷ Entered. Name the denominator.
+- Drop driver is a finding with a number, or `unknown`. Label causes as *hypothesis* unless proven.
+- Adapt stage names to the approved product flow. Keep the table at 5 rows; put extra stages on the funnel.
 
 Copy-ready Markdown:
 
@@ -117,155 +122,123 @@ Copy-ready Markdown:
 
 > **Biggest leak:** <stage A → stage B> converts at <x.x%> (n = <entered>).
 
-<paste Mermaid flowchart with CVR on every arrow>
+<funnel chart>
 
-| Stage | Entered | Converted | Step CVR | Cumulative CVR | Primary Drop-off Driver |
-|---|---|---|---|---|---|
-| | | | | | |
+| Stage | Entered | Step CVR | Drop driver |
+|---|---|---|---|
+| | | | |
 ```
 
 ---
 
 ### Slide 3 — Metric Definitions & Hard Guardrails
 
-Define the operating metrics before any finding chart. Use this exact 4-column table. Keep each definition operational: formula, population, denominator, time window.
+One compact table. Each definition: formula, population, denominator, time window. Cells stay short; put the full formula in the Definition column only.
 
-| Pillar | Exact Operational Definition | Current | Target / Floor |
+| Pillar | Definition | Current | Target / Floor |
 |---|---|---|---|
-| **Activation** | `<who did which first-value action, within what window, ÷ which start population>` | | |
-| **Adoption** | `<who used the core action at the approved frequency, ÷ which activated or eligible population>` | | |
-| **Retention** | `<who returned / remained active in the approved window, ÷ which cohort>` | | |
-| **Efficiency / North Star** | `<the one metric the decision optimizes; formula + denominator>` | | |
-| **Risks & Hard Guardrails** | `<floors that must not be crossed: error rate, SLA, support load, revenue, compliance, etc.>` | | `<hard floor>` |
+| **Activation** | `<first-value action, window, ÷ start>` | | |
+| **Adoption** | `<core action, frequency, ÷ eligible>` | | |
+| **Retention** | `<returned in window, ÷ cohort>` | | |
+| **North Star** | `<decision metric; formula + denominator>` | | |
+| **Guardrails** | `<floors: error rate, SLA, revenue, …>` | | `<hard floor>` |
 
-Rules for this slide:
+Rules:
 
-- One definition per pillar. No synonyms, no blended "engagement" unless that is the approved metric.
-- Current values come from the QA-passed queries. Target / Floor comes from the approved business question or `DATA_CONTEXT.md`.
-- If a floor is unknown, write `unknown` and do not invent a target.
+- One definition per pillar.
+- Current values come from QA-passed queries. Target / Floor comes from the approved question or `DATA_CONTEXT.md`.
+- If a floor is unknown, write `unknown`.
 
 Copy-ready Markdown:
 
 ```markdown
 # Slide 3 — Definitions & Guardrails
 
-| Pillar | Exact Operational Definition | Current | Target / Floor |
+| Pillar | Definition | Current | Target / Floor |
 |---|---|---|---|
 | Activation | | | |
 | Adoption | | | |
 | Retention | | | |
-| Efficiency / North Star | | | |
-| Risks & Hard Guardrails | | | |
+| North Star | | | |
+| Guardrails | | | |
 ```
 
 ---
 
-### Slide 4 — Findings & Segmentation (1 Chart = 1 Takeaway)
+### Slide 4 — Findings & Segmentation
 
-Every visual on this slide follows: **title = takeaway with exact numbers**. Max 1–2 short lines of body text under a chart. Mandatory order:
+Every visual: **title = takeaway with exact numbers**. No body paragraph under a chart. Max 3–4 short bullets if a number needs a label.
 
-#### 4a. Segmentation Cut (mandatory)
+#### 4a. Segmentation heatmap (mandatory)
 
 Always run this cut before showing a blended average. If segments diverge, the heatmap is the finding.
 
-**Heatmap / matrix spec** (example: Company Size × Product/Integration):
-
 - Rows = segment (e.g. company size).
-- Columns = dimension (e.g. product or integration).
-- Cell value = the core rate (Activation CVR or the approved core metric), with `n` in the cell or a paired volume matrix.
-- Color: muted sequential scale; highlight only the worst (or best) cell with the accent color.
-- Title example: `SMB × Integration B activates at 18% vs. 41% blended (n = 1,240)`.
+- Columns = dimension (e.g. cloud or plan).
+- Cell = the core rate, with `n` in the cell or a paired volume matrix.
+- Color: muted sequential scale; accent only the worst (or best) cell.
+- Title example: `Azure SMB connects at 18% vs. 41% blended (n = 1,240)`.
 
-**Compact segment table:**
+**Compact segment table (max 5 rows):**
 
-| Segment | Volume | Activation CVR | Core Metric | Retention | Primary Bottleneck |
-|---|---|---|---|---|---|
-| | | | | | |
-| | | | | | |
-| Blended (reference only) | | | | | |
+| Segment | Volume | Core rate | Bottleneck |
+|---|---|---|---|
+| | | | |
+| | | | |
 
 Rules:
 
 - Same population and denominator as Slides 1–3.
-- If the blended rate hides a gap, say so in the chart title. Do not lead with the blend.
+- If the blended rate hides a gap, put that in the chart title.
 - Check Simpson's paradox: a rising blend with falling segment rates (or the reverse) is the finding.
 
-#### 4b. Cohort Retention Proof
+#### 4b. Second chart — pick the one that matches the finding
 
-**Retention curve spec:**
+Use a **different** type from 4a:
 
-- X = days / weeks since activation (or since signup, if that is the approved definition).
-- Y = retention %.
-- Series: **fast-activated / treatment cohort** (accent) vs. **baseline / manual cohort** (muted).
-- Thin gray line = target / baseline retention if a floor exists.
-- Direct labels at the decision point (e.g. D7, D30), with `n` per cohort.
-- Title example: `Fast-activated users retain 46% at D30 vs. 29% manual (n = 820 / 1,140)`.
+| Finding | Chart |
+|---|---|
+| Cohorts retain differently | `cohort_heatmap` |
+| One driver dominates drop-off | `hbars` |
+| Mix explains the blend | `bands` or a 100% stacked view via `hc.use()` |
+| A test or lift | `lift_ci` |
+| Rate moved over time | `trend` |
 
-#### 4c. Concentration / Friction Ranking
+Chart checklist:
 
-**Horizontal bar chart spec:**
-
-- Sort largest-first.
-- Direct value labels on every bar (count or % + `n`).
-- Accent the #1 bar; mute the rest.
-- Title example: `Setup errors drive 38% of drop-off (n = 2,410 drop-offs)`.
-- Show top-account or top-driver concentration so whales cannot hide behind an average.
-
-#### 4d. Mix / Composition Breakdown
-
-**100% stacked bar spec** (use where mix can explain the blend):
-
-- 2–3 categories max.
-- Compare the same segments or time windows used above.
-- Direct % labels on each stack.
-- Title example: `Enterprise is 22% of signups but 51% of retained accounts`.
+- [ ] Drawn with the `hub-charts` skill
+- [ ] Title is the takeaway with exact numbers
+- [ ] Subtitle names population, denominator, time window, and `n`
+- [ ] 1 highlight accent, muted rest, thin gray line for SLA / target / baseline
+- [ ] Direct labels
+- [ ] Segment cut shown whenever a blended average appears
+- [ ] Chart type matches the insight; Slide 4 does not repeat Slide 2's funnel
 
 Copy-ready Markdown:
 
 ```markdown
 # Slide 4 — Findings & Segmentation
 
-> **Segment gap:** <segment × dimension> = <x.x%> vs. blended <y.y%> (n = <n>). Simpson check: <pass / fail + one line>.
+> **Segment gap:** <segment × dimension> = <x.x%> vs. blended <y.y%> (n = <n>). Simpson check: <pass / fail>.
 
-| Segment | Volume | Activation CVR | Core Metric | Retention | Primary Bottleneck |
-|---|---|---|---|---|---|
-| | | | | | |
+<segment heatmap>
 
-**Cohort retention:** <fast-activated / treatment> <x.x%> vs. <baseline / manual> <y.y%> at <window>.
-**Concentration:** <top driver> = <x.x%> of <drop-off / volume> (n = <n>).
-**Mix:** <category> is <x%> of <population> and <y%> of <outcome>.
+| Segment | Volume | Core rate | Bottleneck |
+|---|---|---|---|
+| | | | |
+
+<second chart: cohort_heatmap / hbars / trend / lift_ci>
 ```
-
-Chart checklist for Slide 4 (and any chart in `notebooks/04_visualizations.ipynb`):
-
-- [ ] Drawn with the `hub-charts` skill
-- [ ] Title is the takeaway with exact numbers
-- [ ] Subtitle names population, denominator, time window, and `n`
-- [ ] 1 highlight accent, muted rest, thin gray line for SLA / target / baseline
-- [ ] Direct labels; no legend hunt
-- [ ] Segment cut shown whenever a blended average appears
 
 ---
 
-### Slide 5 — Prioritized Recommendation, Rollout Plan & Caveats
+### Slide 5 — Recommendation, Rollout & Caveats
 
-#### 5a. Impact × Effort 2×2 Matrix
+Pair a compact visual with a short table. No "What could change this" paragraphs.
 
-Prove why Recommendation #1 wins. Place every candidate in one quadrant.
+#### 5a. Visual — pick one
 
-```text
-High Impact |  Recommendation #1    |  Do next
-            |  (high impact,        |  (high impact,
-            |   low effort)         |   high effort)
-            |-----------------------|----------------------
-Low Impact  |  Fill-ins only        |  Avoid / later
-            |  (low impact,         |  (low impact,
-            |   low effort)         |   high effort)
-            +-----------------------+----------------------
-                 Low Effort                  High Effort
-```
-
-Copy-ready Mermaid:
+**Impact × Effort 2×2** (why #1 wins):
 
 ```mermaid
 quadrantChart
@@ -281,70 +254,54 @@ quadrantChart
     Rec 3: [0.30, 0.35]
 ```
 
-If Mermaid quadrant charts are unavailable, use the ASCII 2×2 above and name each recommendation in its quadrant.
+**Or** `waterfall`: current → each lever → target. Title example: `Closing the Azure gap adds +8 Week-4 accounts (base estimate)`.
 
-#### 5b. Upside vs. Risks & Hard Guardrails
+#### 5b. Action table (max 3 rows)
 
-Side-by-side. 2–3 tight bullets each.
+Emphasize #1.
 
-| Upside | Risks & Hard Guardrails |
-|---|---|
-| `<upside 1 + number>` | `<risk 1 + floor that must hold>` |
-| `<upside 2 + number>` | `<risk 2 + floor that must hold>` |
-| `<upside 3 + number>` | `<risk 3 + floor that must hold>` |
-
-#### 5c. Action Table
-
-Emphasize #1 (bold the row or prefix with `**#1**`).
-
-| Action | Scope | Expected Impact | Effort | Owner |
-|---|---|---|---|---|
-| **#1 `<action>`** | `<who / where>` | `<low / base / high>` | `<S / M / L>` | `<owner>` |
-| #2 `<action>` | | | | |
-| #3 `<action>` | | | | |
-
-#### 5d. 30 / 60 / 90-Day Experiment & Rollout Plan
-
-| Window | Hypothesis | Ship criteria | Hard guardrail floor |
+| Action | Scope | Impact | Effort |
 |---|---|---|---|
-| **30 days** | `<if we do X, metric Y moves by Z>` | `<metric + threshold + n>` | `<floor that stops the ship>` |
-| **60 days** | | | |
-| **90 days** | | | |
+| **#1 `<action>`** | `<who>` | `<low / base / high>` | `<S / M / L>` |
+| #2 `<action>` | | | |
+| #3 `<action>` | | | |
 
-#### 5e. Reviewer Gate Caveats
+#### 5c. 30 / 60 / 90 (max 3 rows)
 
-2–3 honest limitations and how each affects the conclusion. No methodology essay.
+| Day | Do | Move on when |
+|---|---|---|
+| **30** | `<action>` | `<metric + threshold>` |
+| **60** | | |
+| **90** | | |
 
-| Limitation | How it affects the conclusion |
-|---|---|
-| `<e.g. short window / missing field / self-selection>` | `<weakens / does not flip / would flip if …>` |
-| | |
-| | |
+#### 5d. Caveats (max 3 one-liners, ≤ 10 words each)
+
+- `<limitation + whether it flips the call>`
+- `<limitation + whether it flips the call>`
+- `<limitation + whether it flips the call>`
 
 Copy-ready Markdown:
 
 ```markdown
 # Slide 5 — Recommendation, Rollout & Caveats
 
-> **#1:** <action> wins on impact × effort: <one-line proof>.
+> **#1:** <action> wins on impact × effort.
 
-| Upside | Risks & Hard Guardrails |
-|---|---|
-| | |
+<2×2 or waterfall>
 
-| Action | Scope | Expected Impact | Effort | Owner |
-|---|---|---|---|---|
-| **#1** | | low / base / high | | |
-
-| Window | Hypothesis | Ship criteria | Hard guardrail floor |
+| Action | Scope | Impact | Effort |
 |---|---|---|---|
-| 30 days | | | |
-| 60 days | | | |
-| 90 days | | | |
+| **#1** | | low / base / high | |
 
-| Limitation | How it affects the conclusion |
-|---|---|
-| | |
+| Day | Do | Move on when |
+|---|---|---|
+| 30 | | |
+| 60 | | |
+| 90 | | |
+
+- <caveat, ≤ 10 words>
+- <caveat, ≤ 10 words>
+- <caveat, ≤ 10 words>
 ```
 
 ---
@@ -352,9 +309,11 @@ Copy-ready Markdown:
 ## Assembly checklist (before Yair's final review)
 
 - [ ] Exactly 5 slides, in this order
-- [ ] Zero-fluff rules held: answer first, findings only, 1 chart = 1 numbered takeaway
-- [ ] Slide 2 flowchart has step CVR on every arrow + the stage table
-- [ ] Slide 3 defines Activation, Adoption, Retention, Efficiency / North Star, and Risks & Hard Guardrails
-- [ ] Slide 4 includes the mandatory segmentation cut; no blended average without it when segments diverge
-- [ ] Slide 5 has the 2×2, action table with #1 emphasized, 30/60/90 plan, and 2–3 reviewer caveats
+- [ ] Visual-first: Findings and Recommendation slides each have a chart or diagram
+- [ ] Chart types vary; each chart matches its insight
+- [ ] Text cap held: zero prose paragraphs; bullets ≤ 10 words or a compact table
+- [ ] Slide 2 uses a `funnel` with step CVR
+- [ ] Slide 3 defines Activation, Adoption, Retention, North Star, and Guardrails
+- [ ] Slide 4 includes the mandatory segmentation heatmap; no blended average without it when segments diverge
+- [ ] Slide 5 pairs a 2×2 or waterfall with a short action table, 30/60/90, and 3 one-line caveats
 - [ ] Every number traces to a rerunnable script; QA gate passed; unproven causes labeled *hypothesis*

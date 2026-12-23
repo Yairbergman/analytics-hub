@@ -31,6 +31,12 @@ One `█` per completed stage.
 
 - Load CSVs with `load_csv` from `scripts/load_and_profile.py`, not `pd.read_csv`. It keeps IDs and leading zeros intact.
 - Skills, commands and the `analysis-reviewer` agent load from `.claude/`. `vendor/` is a read-only snapshot. Personal skills go in `my-skills/`, then run `scripts/link_skills.sh`.
-- Draw every chart with the `hub-charts` skill (`my-skills/hub-charts/`), so all charts share one style.
+- Draw every chart with the `hub-charts` skill (`my-skills/hub-charts/`), so all charts share one style. Match the chart to the insight; vary types across a deck.
 - Every final readout follows `templates/PRESENTATION_TEMPLATE.md`: 5 slides, approved findings only.
 - Never commit raw data, query exports, credentials or keys.
+
+## Case outputs
+
+- **Table map:** `Column | Meaning | Role | Distinct | Rows per value | Values`. Segment columns (≤ 15 distinct) list the value array, e.g. `['AWS', 'Azure', 'GCP']`. Dates, measures, and high-cardinality columns show min–max or 2–3 samples.
+- **ERD:** `PK` and `FK` inside each Mermaid entity. Label every relationship with the join, e.g. `ON accounts.account_id = events.account_id (1:N)`.
+- **Readout:** visual-first. Findings and Recommendation slides each include a chart or diagram. Zero prose paragraphs. Max 3–4 short bullets (≤ 10 words) or a compact table (max 5 rows). Caveats: max 3 one-liners. Slide 5 pairs a 2×2 or waterfall with a short action table.

@@ -15,19 +15,24 @@ hc.use("dark")   # "light" for slides and docs (default), "dark" for screens
 
 ## Pick the chart
 
-| Question | Function |
-|---|---|
-| How do a total, its users and the total per user move together? | `three_axis` |
-| Same, for measures that are not related, or more than three | `bands` |
-| How does one group move against the others or a target? | `trend` with `focus` |
-| Which reason or segment is biggest? | `hbars` |
-| Where do people drop? | `funnel` |
-| Do newer cohorts stay longer? | `cohort_heatmap` |
-| What moved the number between two periods? | `waterfall` |
-| Did the test win, and for whom? | `lift_ci` |
+Match the chart to the insight. Vary types across a readout.
 
-Examples of all eight are in `gallery/`. Rebuild with `python3 my-skills/hub-charts/scripts/gallery.py`.
+| Insight | Function |
+|---|---|
+| Journey conversion / where people drop | `funnel` |
+| Segment × dimension gap | heatmap: `hc.use()`, then matplotlib with colours from `hc.C` |
+| Retention by cohort | `cohort_heatmap` |
+| Impact sizing / bridge to target | `waterfall` |
+| Multi-metric comparison | `three_axis` or `bands` |
+| Experiment / lift | `lift_ci` |
+| Concentration / ranking | `hbars` |
+| One group vs others or a target | `trend` with `focus` |
+| A total, its users, and the total per user | `three_axis` |
+
+Examples of all eight functions are in `gallery/`. Rebuild with `python3 my-skills/hub-charts/scripts/gallery.py`.
 If none fits, call `hc.use()` and use plain matplotlib with colours from `hc.C`.
+
+Findings and Recommendation slides each need one of these charts (or a compact diagram such as Impact × Effort).
 
 ## Rules
 

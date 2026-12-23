@@ -29,7 +29,7 @@ Do the setup before the clock starts.
 | SQL patterns and QA queries | [`sql/`](sql/sample_queries.sql), [`playbooks/`](playbooks/sql-qa-checks.sql) |
 | Notebooks, in order | [`notebooks/`](notebooks/) |
 | Chart style and examples | [`my-skills/hub-charts/`](my-skills/hub-charts/SKILL.md) |
-| 5-slide readout | [`templates/PRESENTATION_TEMPLATE.md`](templates/PRESENTATION_TEMPLATE.md) |
+| 5-slide visual readout | [`templates/PRESENTATION_TEMPLATE.md`](templates/PRESENTATION_TEMPLATE.md) |
 | Written summary | [`templates/analysis-brief.md`](templates/analysis-brief.md) |
 | Finished work, one folder each | [`analyses/`](analyses/README.md) |
 | Practice case | [`practice/`](practice/apono-mock-case/INTERVIEW_TASK.md) |
