@@ -26,11 +26,22 @@ python3 scripts/load_and_profile.py data/raw/<file>.csv --id-col <id_column>
 Then show, in this order:
 
 1. **Quick brief.** One plain line per file (name, what it is, rows × columns, or the document type), then a short bullet per question or deliverable in the task. Don't answer them yet. With no question file, say the question gets defined at STOP 2.
-2. **Table map.** One table per file, with rows × columns in the header. Define jargon on first use.
+2. **Table map.** One table per file, with rows × columns in the header. Define jargon on first use. Put Role on the map from the start.
 
-| Column | Plain-English meaning | Type | Null % | Distinct | Unique or multiple rows? |
+| Column | Meaning | Role | Distinct | Rows per value | Values |
 |---|---|---|---|---|---|
-| _..._ | _..._ | _..._ | _..._ | _..._ | `Unique (1:1)` or `Multiple rows (1:N)` |
+| `account_id` | Customer account | PK | 608 | 12 repeated | `A1001`, `A1002`, … |
+| `signup_date` | Signup day | Date | 76 | Multiple | `2026-09-01 .. 2026-11-15` |
+| `company_size` | Company size | Attribute | 3 | Multiple | `['SMB', 'Mid-Market', 'Enterprise']` |
+| `cloud_provider` | Cloud | Attribute | 3 | Multiple | `['AWS', 'Azure', 'GCP']` |
+| `plan_tier` | Plan | Attribute | 3 | Multiple | `['Trial', 'Pro', 'Enterprise']` |
+| `email_domain` | Company domain | Attribute | 601 | Mostly unique | `acme.com`, `globex.io`, … |
+| `seats_purchased` | Seats bought | Measure | 206 | Multiple | `5–500` |
+
+**Values column**
+- Segment / categorical, ≤ 15 distinct: the actual array, e.g. `['SMB', 'Mid-Market', 'Enterprise']`.
+- Dates, measures, high-cardinality: min–max (`2026-09-01 .. 2026-11-15`, `5–500`) or 2–3 sample values.
+- Role is PK / FK / attribute / measure / date.
 
 3. **Clean now.** True data bugs only: exact duplicates, corrupt rows, broken dates or types, impossible values. Issue, evidence with a count, suggested fix. Ask before changing data.
 4. **Notes for later.** One-line bullets on metric and domain choices (blank optional columns, internal rows, which ID to group by). No approval needed now. Come back to the ones that matter after STOP 2.
@@ -43,14 +54,20 @@ These are the files, help with the analysis.
 ## 5–12 · Schema and grain → STOP 1
 
 The bot shows four things:
-1. **Column roles**, added to the table map: PK / FK / attribute / measure / timestamp, and confidence.
+1. **Column roles**, already on the table map: PK / FK / attribute / measure / date, and confidence.
 2. **Entities and grain:** entity, source table, "one row = ...", candidate key, evidence.
-3. **Proposed ERD** in Mermaid, marked as proposed:
+3. **Proposed ERD** in Mermaid, marked as proposed. List `PK` and `FK` inside each entity. Label every arrow with the join expression, including table and column names.
 
 ```mermaid
 erDiagram
-    CUSTOMERS ||--o{ ORDERS : "places (proposed 1:N)"
-    ORDERS }o--|| PRODUCTS : "contains (proposed N:1)"
+    ACCOUNTS {
+        string account_id PK
+    }
+    EVENTS {
+        string event_id PK
+        string account_id FK
+    }
+    ACCOUNTS ||--o{ EVENTS : "ON accounts.account_id = events.account_id (proposed 1:N)"
 ```
 
 4. **Relationship checks:** key match rate, orphan share, row count before and after each join (`sql/sample_queries.sql`).
@@ -102,19 +119,22 @@ Switch to adversarial reviewer. Try to break every conclusion, say what evidence
 
 ## 38–45 · Charts and readout → STOP 5
 
-- Use the `hub-charts` skill for every chart.
+- Use the `hub-charts` skill for every chart. Match the chart to the insight; vary types across the deck.
 - One takeaway per chart, written as the title. Labeled axes, sample size in the subtitle.
 - Fill the 5 slides in `templates/PRESENTATION_TEMPLATE.md` with approved findings only. For a written summary instead, use `templates/analysis-brief.md`.
+- **Visual-first.** Findings and Recommendation slides each need a chart or diagram.
+- **Text cap.** Zero prose paragraphs. Max 3–4 short bullets (≤ 10 words) or a compact table (max 5 rows, 2–5 word cells). Caveats: max 3 one-liners.
+- Slide 5 pairs a visual (Impact × Effort 2×2 or `waterfall`) with a short action / rollout table.
 - Never show a blended average without the segment cut when segments disagree.
 - If Yair has a deck or dashboard he likes, match its style. Ask whether he wants slides or a dashboard.
 
 **Paste for charts:**
 ```text
-The numbers are verified. Build the first chart in notebooks/04_visualizations.ipynb: one clear takeaway in the title, labeled axes, exact sample size/denominator in the subtitle, and no extra clutter.
+The numbers are verified. Build the first chart in notebooks/04_visualizations.ipynb with hub-charts: match the chart type to the insight, one clear takeaway in the title, labeled axes, exact sample size/denominator in the subtitle.
 ```
 **Paste for the readout:**
 ```text
-Draft the 5-slide executive readout from templates/PRESENTATION_TEMPLATE.md using approved findings only. Answer first. Include the journey flowchart with step-to-step CVR, Activation/Adoption/Retention/Guardrails, a mandatory segmentation cut, and caveats. Label any unproven cause as a hypothesis.
+Draft the 5-slide executive readout from templates/PRESENTATION_TEMPLATE.md using approved findings only. Answer first. Visual-first: a hub-charts chart on every Findings and Recommendation slide. Journey as a funnel with step CVR, a mandatory segmentation heatmap, and a Slide 5 visual next to a short action table. Zero prose paragraphs. Max 3–4 short bullets or a compact table. Caveats as 3 one-liners. Label any unproven cause as a hypothesis.
 ```
 **Paste for a written summary:**
 ```text
