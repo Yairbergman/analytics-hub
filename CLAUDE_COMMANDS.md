@@ -1,70 +1,72 @@
-# Claude Commands — Interview Copy-Paste Prompts
+# Claude commands — interview copy-paste prompts
 
-Ready-to-paste prompts for running a disciplined, human-in-the-loop 45-minute analytics interview on the interviewer's machine.
+Ready-to-paste prompts for a 45-minute analytics interview.
 
 ---
 
-## 1. Opening Command
-**When to use:** Minute 0, right after opening the repo and dataset — before any analysis starts.
+## 1. Opening
 
-**Default (Claude Code / this repo — `CLAUDE.md` auto-loaded):**
+**When:** Minute 0, before any analysis.
+
+**Default (Claude Code — `CLAUDE.md` auto-loaded):**
 ```text
 These are the files, help with the analysis.
 ```
-`CLAUDE.md` handles the full Gate 1–3 protocol automatically, including the Progress Bar on every reply, the Table Map first, and Issues & Proposed Action Items for every data-quality flag. If the files are not already in `data/raw/` or a `practice/` subfolder, name them in the same one-liner.
+`CLAUDE.md` runs the full Gate 1–3 protocol: Progress Bar on every reply, Table Map first, Clean now for true data bugs, and Notes for later for metric/domain choices. If the files are not in `data/raw/` or `practice/`, name them in the same one-liner.
 
 **Fallback (web chats where `CLAUDE.md` is not auto-loaded):**
 ```text
-This is an analytics interview task. Read the question file and the data structure, run a basic profile, and show me the Progress Bar, then a Table Map first (one Markdown table per source file: Column, Plain-English Meaning, Type, Null %, Distinct, Unique or Multiple Rows?), then Issues & Proposed Action Items, then proposed relationships between tables — no analysis yet, no conclusions. Define jargon in plain English (e.g. Principal = the actor/who: human user, role, or service making the call). I approve every step before you continue.
+This is an analytics interview task. Read the question file and the data, run a basic profile, and show me: Progress Bar; Table Map first (one Markdown table per source file: Column, Plain-English Meaning, Type, Null %, Distinct, Unique or Multiple Rows?); Clean now (true data bugs only: Issue, Evidence, Suggested fix — ask before changing data); Notes for later (1-line bullets for metric/domain choices — do not ask for approval at Step 1); then proposed relationships. No analysis yet, no conclusions. Define jargon in plain English (e.g. Principal = the actor/who: human user, role, or service making the call). I approve every step before you continue.
 ```
 
 ---
 
-## 2. Short Approval & Correction Commands
+## 2. Approve or correct
 
-**When to use:** The proposed schema, grain, ERD, or business question looks right and you want to move to the next gate.
+**Schema, grain, ERD, or business question looks right:**
 ```text
 Approved, continue
 ```
 
-**When to use:** A proposed table relationship or cardinality is wrong (e.g., 1:N proposed when it is actually M:N).
+**A proposed relationship or cardinality is wrong:**
 ```text
 Fix the relationship between X and Y, it's many-to-many
 ```
 
-**When to use:** A proposed grain or join key needs a quick correction before writing any queries.
+**Grain or join key needs a correction:**
 ```text
 Wait — the grain of table X is one row per [entity] per [time unit], not [what you wrote]. Update the ERD and show me again before continuing.
 ```
 
-**When to use:** Locking in the business question and assumptions before any exploratory analysis runs.
+**Lock the business question before any analysis:**
 ```text
 Write down the exact business question and our upfront assumptions in ASSUMPTIONS.md first. Show them to me for approval before running any analysis.
 ```
 
 ---
 
-## 3. Transition Commands
+## 3. Transition
 
-**When to use:** Moving from profiling and approved ERD/business question into SQL queries.
+**Approved ERD and business question → SQL:**
 ```text
 Approved. Move to SQL: write the QA checks first (row counts, unique IDs, nulls, unmapped keys), then the main query answering our approved business question. Show me the SQL and row counts before interpreting.
 ```
 
-**When to use:** Moving from verified numbers to your first visual chart.
+**Verified numbers → first chart:**
 ```text
 The numbers are verified. Build the first chart in notebooks/04_visualizations.ipynb: one clear takeaway in the title, labeled axes, exact sample size/denominator in the subtitle, and no extra clutter.
 ```
 
-**When to use:** Final 10 minutes — assembling the executive readout from verified findings only.
+**Final readout (after Reviewer Gate):**
 ```text
-Draft the executive summary from our verified findings only: problem definition, brief methodology, 3–5 findings with exact numbers (each linked to its query/script), key limitations, and one concrete recommendation. Label any unproven cause as a hypothesis.
+Draft the 5-slide executive readout from templates/PRESENTATION_TEMPLATE.md using approved findings only. Answer first. Include the journey flowchart with step-to-step CVR, Activation/Adoption/Retention/Guardrails, a mandatory segmentation cut, and caveats. Label any unproven cause as a hypothesis.
 ```
 
 ---
 
-## 4. Course-Correct ("Stuck") Command
-**When to use:** Claude moves too fast, invents a claim, or goes off-track — hit the brakes immediately.
+## 4. Stuck
+
+**Claude moves too fast, invents a claim, or goes off-track:**
 ```text
 Stop. List only what you've done so far and what you assume. Wait for my instruction.
 ```
