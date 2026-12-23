@@ -9,7 +9,7 @@
 ```text
 These are the files (`practice/apono-mock-case/INTERVIEW_TASK.md` and `practice/apono-mock-case/data/flaws_cloudtrail_2019-03.csv`), help with the analysis.
 ```
-`CLAUDE.md` then runs Gate 1–3: Progress Bar on every reply, Table Map first, Clean now for true data bugs, and Notes for later for metric/domain choices.
+`CLAUDE.md` then runs Gate 1–3: Progress Bar on every reply, then Quick Brief: Files & Questions, then Table Map, Clean now for true data bugs, and Notes for later for metric/domain choices.
 
 ## Quick Gate prompts (full set in `CLAUDE_COMMANDS.md`)
 ```text
@@ -26,7 +26,8 @@ This is an analytics interview practice session (Apono: cloud privileged access 
 1. Read CLAUDE.md, WORKFLOW.md, CLAUDE_COMMANDS.md, and practice/apono-mock-case/INTERVIEW_TASK.md. Read practice/apono-mock-case/SOURCE.md for column definitions only.
 2. Profile the data: python3 scripts/load_and_profile.py practice/apono-mock-case/data/flaws_cloudtrail_2019-03.csv
    Mechanical prep only. Write cleaned output to data/cleaned/. Never silently drop nulls. Never decide a business-key dedup rule yourself — flag it for me.
-3. Print the Progress Bar at the top of every reply. Show me, Table Map first:
+3. Print the Progress Bar at the top of every reply. Then show me, in this order:
+   - Quick Brief: Files & Questions — 1 plain-English line per file (filename, what it is, and rows × columns for data files or doc type for prompt/notes), then short bullets for every question or deliverable in INTERVIEW_TASK.md. If no question file was provided, say we'll define the business question at Step 4. Keep this short. Do not answer the questions yet,
    - one Markdown Table Map for the source file (row count and column count in the header) with: Column, Plain-English Meaning, Type, Null %, Distinct, Unique or Multiple Rows? (`Unique (1:1)` or `Multiple rows (1:N)`). Define jargon in plain English on first use (e.g. Principal = the actor/who: human user, role, or service making the call),
    - Clean now: true data bugs only (Issue, Evidence with exact count/%, Suggested fix). Ask before changing data,
    - Notes for later: 1-line bullets for metric/domain choices (blank optional columns, internal/service rows, which ID groups actors, how to define read vs write or failures). Do not ask for approval at Step 1,
