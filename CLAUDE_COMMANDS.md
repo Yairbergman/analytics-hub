@@ -12,11 +12,11 @@ Ready-to-paste prompts for a 45-minute analytics interview.
 ```text
 These are the files, help with the analysis.
 ```
-`CLAUDE.md` runs the full Gate 1–3 protocol: Progress Bar on every reply, Table Map first, Clean now for true data bugs, and Notes for later for metric/domain choices. If the files are not in `data/raw/` or `practice/`, name them in the same one-liner.
+`CLAUDE.md` runs the full Gate 1–3 protocol: Progress Bar on every reply, then **Quick Brief: Files & Questions**, then Table Map, Clean now for true data bugs, and Notes for later for metric/domain choices. If the files are not in `data/raw/` or `practice/`, name them in the same one-liner.
 
 **Fallback (web chats where `CLAUDE.md` is not auto-loaded):**
 ```text
-This is an analytics interview task. Read the question file and the data, run a basic profile, and show me: Progress Bar; Table Map first (one Markdown table per source file: Column, Plain-English Meaning, Type, Null %, Distinct, Unique or Multiple Rows?); Clean now (true data bugs only: Issue, Evidence, Suggested fix — ask before changing data); Notes for later (1-line bullets for metric/domain choices — do not ask for approval at Step 1); then proposed relationships. No analysis yet, no conclusions. Define jargon in plain English (e.g. Principal = the actor/who: human user, role, or service making the call). I approve every step before you continue.
+This is an analytics interview task. Read the question file and the data, run a basic profile, and show me: Progress Bar; then Quick Brief: Files & Questions (1 plain-English line per file: filename, what it is, and rows × columns for data files or doc type for prompt/notes; then short bullets for every question or deliverable — if no question file yet, say we'll define the business question at Step 4); then Table Map (one Markdown table per source file: Column, Plain-English Meaning, Type, Null %, Distinct, Unique or Multiple Rows?); Clean now (true data bugs only: Issue, Evidence, Suggested fix — ask before changing data); Notes for later (1-line bullets for metric/domain choices — do not ask for approval at Step 1); then proposed relationships. No analysis yet, no conclusions. Define jargon in plain English (e.g. Principal = the actor/who: human user, role, or service making the call). I approve every step before you continue.
 ```
 
 ---

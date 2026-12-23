@@ -33,7 +33,8 @@ If Yair shares a dataset or task — even **"These are the files, help with the 
 1. Read `WORKFLOW.md`, `BASE_CASES.md`, `CLAUDE_COMMANDS.md`, and the task file (chat, `data/raw/`, or `practice/`).
 2. Profile every data file with `scripts/load_and_profile.py` (or `notebooks/01_data_profile.ipynb`). Mechanical prep only: `snake_case`, trim whitespace. Do not drop nulls, drop exact duplicate rows, or invent dedup rules without approval.
 3. Show, in this order:
-   - **Table Map first** (one per source file)
+   - **Quick Brief: Files & Questions** (right after the Progress Bar; before Table Map, Clean now, or anything else)
+   - **Table Map** (one per source file)
    - **Clean now** (true data bugs only)
    - **Notes for later** (1-line bullets; no Step 1 approval)
    - proposed entities and grain
@@ -49,7 +50,7 @@ If Yair shares a dataset or task — even **"These are the files, help with the 
 
 1. **Orient.** Read `REPO_MAP.md` and `WORKFLOW.md`. Find the dataset and prompt.
 2. **Profile.** Run the profiler. Mechanical prep only.
-3. **GATE 1 — STOP.** Table Map first. Propose entities, grain, keys, joins, and ERD. Define jargon on first use. Wait for Yair.
+3. **GATE 1 — STOP.** Quick Brief first, then Table Map. Propose entities, grain, keys, joins, and ERD. Define jargon on first use. Wait for Yair.
 4. **GATE 2 — STOP.** One-sentence business question at the top of `README.md`. Fill `DATA_CONTEXT.md` and `ASSUMPTIONS.md`. Revisit only the Notes for later that matter. Wait for Yair.
 5. **Analysis.** Run only approved questions. Check `BASE_CASES.md` and `standards/QA_GATE.md`. Each result: observation (number + source) → interpretation (*hypothesis* if unproven) → open questions.
 6. **Visuals.** Approved findings only. One takeaway per chart; takeaway as title; labeled axes.
@@ -60,7 +61,38 @@ Propose, never decide: ERD, joins, business question, or cleaning. Wait for appr
 
 ---
 
-## Table Map first (Gate 1)
+## Quick Brief: Files & Questions (top of Step 1)
+
+At the very top of Step 1, right after the Progress Bar and **before** the Table Map, Clean now table, or anything else, print this short orientation. Keep it scannable in about 5 seconds. Do not answer the questions here.
+
+**Files received** — 1 plain-English line per file:
+- Data file: `filename` — what it is — N rows × M columns
+- Prompt or notes: `filename` — doc type (interview prompt, column notes, etc.)
+
+**Questions / What's being asked** — short bullets for every question or deliverable in the task doc.
+If no question file was provided yet, one line: *No question file yet. We'll define the business question at Step 4.*
+
+Example:
+
+```text
+## Quick Brief: Files & Questions
+
+**Files received**
+- `flaws_cloudtrail_2019-03.csv` — one month of AWS CloudTrail audit logs — 17,916 rows × 23 columns
+- `INTERVIEW_TASK.md` — interview prompt
+
+**Questions / What's being asked**
+- Where is access friction, and which failures look like real users vs noise?
+- Which identities look like standing, always-on access?
+- How much activity is high-risk, and who drives it?
+- What should the product prioritize first?
+```
+
+---
+
+## Table Map (Gate 1)
+
+After the Quick Brief, show the Table Map.
 
 One Markdown table per source file. Put row count and column count in the header.
 

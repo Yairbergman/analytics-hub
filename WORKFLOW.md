@@ -49,7 +49,16 @@ The bot never:
 
 ## Gate 1 visuals
 
-**Table Map first.** One Markdown table per source file. Row count and column count in the header.
+**Quick Brief first.** Right after the Progress Bar, and before the Table Map, Clean now, or anything else, print **Quick Brief: Files & Questions**. Keep it to a 5-second orientation. Do not answer the questions here.
+
+**Files received** — 1 plain-English line per file:
+- Data file: `filename` — what it is — N rows × M columns
+- Prompt or notes: `filename` — doc type (interview prompt, column notes, etc.)
+
+**Questions / What's being asked** — short bullets for every question or deliverable in the task doc.
+If no question file was provided yet, one line: *No question file yet. We'll define the business question at Step 4.*
+
+**Table Map.** One Markdown table per source file. Row count and column count in the header.
 
 | Column | Plain-English Meaning | Type | Null % | Distinct | Unique or Multiple Rows? |
 |---|---|---|---|---|---|
@@ -109,7 +118,7 @@ Keep these visuals in the notebook or analysis folder so the reasoning stays vis
 ### Stage 1 · Data Mapping (Min 0–5)
 - Put the file in `data/raw/`.
 - Run `python3 scripts/load_and_profile.py data/raw/<file>.csv` (add `--id-col` if known).
-- Show the **Table Map first**, then **Clean now**, then **Notes for later**.
+- After the Progress Bar, show the **Quick Brief: Files & Questions**, then the **Table Map**, then **Clean now**, then **Notes for later**.
 
 ### Stage 2 · Data Cleanup
 - Mechanical prep only: `notebooks/02_cleaning.ipynb` → `data/cleaned/` (`snake_case`, trim whitespace).
@@ -179,7 +188,8 @@ Zero fluff: answer first; findings only; 1 chart = 1 takeaway with exact numbers
 ## Quick checklist
 
 - [ ] Progress Bar on every reply
-- [ ] Table Map first (Unique vs Multiple rows per column)
+- [ ] Quick Brief: Files & Questions at the top of Step 1 (files + questions, before Table Map)
+- [ ] Table Map (Unique vs Multiple rows per column)
 - [ ] Clean now listed; Yair approved any data change
 - [ ] Notes for later listed as bullets; no Step 1 approval asked
 - [ ] Mechanical prep only
