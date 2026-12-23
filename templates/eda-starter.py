@@ -23,6 +23,9 @@ from pathlib import Path
 import duckdb
 import pandas as pd
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from load_and_profile import load_csv  # keeps IDs and leading zeros intact
+
 
 def load_relation(con: duckdb.DuckDBPyConnection, path: str, name: str) -> None:
     """Register a CSV or Parquet file as a DuckDB view."""
@@ -30,15 +33,14 @@ def load_relation(con: duckdb.DuckDBPyConnection, path: str, name: str) -> None:
     if not p.exists():
         sys.exit(f"File not found: {path}")
     suffix = p.suffix.lower()
-    if suffix in {".parquet", ".pq"}:
-        reader = "read_parquet(?)"
-    elif suffix in {".csv", ".tsv", ".txt"}:
-        reader = "read_csv_auto(?)"
-    else:
-        sys.exit(f"Unsupported file type: {suffix} (use .csv or .parquet)")
+    if suffix in {".csv", ".tsv", ".txt"}:
+        con.register(name, load_csv(p, sep="," if suffix == ".csv" else "\t"))
+        return
+    if suffix not in {".parquet", ".pq"}:
+        sys.exit(f"Unsupported file type: {suffix} (use .csv, .tsv or .parquet)")
     # Inline the path as a quoted literal (CREATE VIEW cannot take prepared parameters).
     literal = "'" + str(p).replace("'", "''") + "'"
-    con.execute(f"CREATE OR REPLACE VIEW {name} AS SELECT * FROM {reader.replace('?', literal)}")
+    con.execute(f"CREATE OR REPLACE VIEW {name} AS SELECT * FROM read_parquet({literal})")
 
 
 def q(con: duckdb.DuckDBPyConnection, sql: str) -> pd.DataFrame:
@@ -59,7 +61,7 @@ def profile_overview(con: duckdb.DuckDBPyConnection, table: str) -> None:
 def null_rates(con: duckdb.DuckDBPyConnection, table: str) -> pd.DataFrame:
     cols = q(con, f"DESCRIBE {table}")["column_name"].tolist()
     parts = [
-        f"SELECT '{c}' AS column_name, COUNT(*) AS rows, "
+        "SELECT '" + c.replace("'", "''") + "' AS column_name, COUNT(*) AS rows, "
         f"COUNT(*) - COUNT({quote_ident(c)}) AS nulls, "
         f"ROUND(100.0 * (COUNT(*) - COUNT({quote_ident(c)})) / NULLIF(COUNT(*), 0), 2) AS null_pct "
         f"FROM {table}"

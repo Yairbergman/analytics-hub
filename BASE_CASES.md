@@ -1,6 +1,6 @@
 # Base Case Scenarios — Interview Data Playbooks
 
-Fast-scan playbooks for the 8 most common data issues in a 45-minute analytics interview. Every detection and fix snippet is kept under 5 lines.
+Fast-scan playbooks for the 13 most common data issues in a 45-minute analytics interview. Every detection and fix snippet is kept under 5 lines.
 
 ---
 

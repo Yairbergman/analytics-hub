@@ -11,7 +11,7 @@ These rules are mandatory on every slide, card, chart, and table.
 1. **Answer first; findings only.** Lead with the decision-changing answer. No filler paragraphs, no methodology essays, no meta-commentary ("this analysis shows…", "we looked at…", "as discussed above").
 2. **1 chart = 1 crisp headline takeaway with exact numbers.** The chart title *is* the takeaway. Put the denominator, population, and time window in the subtitle. No chart without a number.
 3. **Max 1–2 short lines per card/slide.** Define any domain/cloud jargon in plain English on first use (example: `Activation` = "the user completed the first value action").
-4. **Neutral text + at most 2–3 chart colors.** Use **1 highlight accent** for the finding, **muted neutral** for the rest, and a **dashed line** for SLA / target / baseline. No rainbow palettes, no decorative color.
+4. **Neutral text + at most 2–3 chart colors.** Use **1 highlight accent** for the finding, **muted neutral** for the rest, and a **thin gray line** for SLA / target / baseline (dashed means an unfinished period). No rainbow palettes, no decorative color.
 5. **Never show blended averages without a segment cut when segments diverge.** Always check Simpson's paradox before a blended number appears on a slide. If segments disagree, the segment cut is the finding; the blend is supporting context only.
 
 Additional hard constraints:
@@ -197,7 +197,7 @@ Rules:
 - X = days / weeks since activation (or since signup, if that is the approved definition).
 - Y = retention %.
 - Series: **fast-activated / treatment cohort** (accent) vs. **baseline / manual cohort** (muted).
-- Dashed line = target / baseline retention if a floor exists.
+- Thin gray line = target / baseline retention if a floor exists.
 - Direct labels at the decision point (e.g. D7, D30), with `n` per cohort.
 - Title example: `Fast-activated users retain 46% at D30 vs. 29% manual (n = 820 / 1,140)`.
 
@@ -238,9 +238,10 @@ Copy-ready Markdown:
 
 Chart checklist for Slide 4 (and any chart in `notebooks/04_visualizations.ipynb`):
 
+- [ ] Drawn with the `hub-charts` skill
 - [ ] Title is the takeaway with exact numbers
 - [ ] Subtitle names population, denominator, time window, and `n`
-- [ ] 1 highlight accent, muted rest, dashed line for SLA / target / baseline
+- [ ] 1 highlight accent, muted rest, thin gray line for SLA / target / baseline
 - [ ] Direct labels; no legend hunt
 - [ ] Segment cut shown whenever a blended average appears
 

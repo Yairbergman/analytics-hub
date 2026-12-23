@@ -8,7 +8,11 @@ Usage:
 
 Profile: shape, dtypes, null counts (%), exact duplicate rows, unique ID check.
 Cleaning: snake_case column names, strip whitespace in text columns,
-drop exact duplicate rows, write <stem>_cleaned.csv to the output dir.
+write <stem>_cleaned.csv to the output dir. Exact duplicate rows are reported and kept,
+unless --drop-duplicates is passed (after Yair approves).
+
+IDs are kept as text (see load_csv), so leading zeros and long IDs survive.
+The notebooks import load_csv and to_snake_case from this file.
 """
 
 import argparse
@@ -50,6 +54,31 @@ def detect_id_column(columns):
         if c.endswith("_id"):
             return c
     return None
+
+
+def infer_column(s: pd.Series, name: str) -> pd.Series:
+    """Give a text column a type only when no information is lost."""
+    vals = s.dropna().str.strip()
+    vals = vals[vals != ""]
+    snake = to_snake_case(name)
+    if vals.empty or snake == "id" or snake.endswith("_id"):
+        return s
+    if vals.str.lower().isin(["true", "false"]).all():
+        return s.str.strip().str.lower().map({"true": True, "false": False}).astype("boolean")
+    # Leading zeros (zip codes, account numbers) and 16+ digit numbers stay text.
+    if vals.str.match(r"[+-]?0\d").any() or vals.str.fullmatch(r"[+-]?\d{16,}").any():
+        return s
+    if pd.to_numeric(vals, errors="coerce").isna().any():
+        return s
+    num = pd.to_numeric(s.str.strip().replace("", None), errors="coerce")
+    # Int64 holds nulls, so 5 does not turn into 5.0 when a column has gaps.
+    return num.astype("Int64") if vals.str.fullmatch(r"[+-]?\d+").all() else num
+
+
+def load_csv(path, **kwargs) -> pd.DataFrame:
+    """Read a CSV without damaging IDs. Use this instead of pd.read_csv."""
+    df = pd.read_csv(path, dtype=str, **kwargs)
+    return pd.DataFrame({c: infer_column(df[c], c) for c in df.columns})
 
 
 def text_columns(df: pd.DataFrame):
@@ -97,7 +126,7 @@ def profile(df: pd.DataFrame, id_col):
     print()
 
 
-def clean(df: pd.DataFrame):
+def clean(df: pd.DataFrame, drop_duplicates=False):
     out = df.copy()
     before_cols = list(out.columns)
     out.columns = make_unique([to_snake_case(c) for c in out.columns])
@@ -111,7 +140,9 @@ def clean(df: pd.DataFrame):
         stripped += int((before.fillna("\0") != out[c].fillna("\0")).sum())
 
     rows_before = len(out)
-    out = out.drop_duplicates().reset_index(drop=True)
+    dups = int(out.duplicated().sum())
+    if drop_duplicates:
+        out = out.drop_duplicates().reset_index(drop=True)
     removed = rows_before - len(out)
 
     print("=" * 60)
@@ -119,7 +150,7 @@ def clean(df: pd.DataFrame):
     print("=" * 60)
     print(f"Columns renamed to snake_case: {renamed}")
     print(f"Text cells trimmed / blank -> missing: {stripped:,}")
-    print(f"Exact duplicate rows dropped: {removed:,}")
+    print(f"Exact duplicate rows after trimming: {dups:,} ({'dropped' if drop_duplicates else 'kept, ask before dropping'})")
     print(f"Rows: {rows_before:,} -> {len(out):,}")
     return out
 
@@ -130,13 +161,15 @@ def main(argv=None):
     parser.add_argument("--id-col", help="ID column to check for uniqueness (after snake_case)")
     parser.add_argument("--output-dir", default=str(REPO_ROOT / "data" / "cleaned"),
                         help="Where to write <stem>_cleaned.csv (default: data/cleaned)")
+    parser.add_argument("--drop-duplicates", action="store_true",
+                        help="Drop exact duplicate rows (only after approval)")
     args = parser.parse_args(argv)
 
     path = Path(args.csv_path)
     if not path.is_file():
         sys.exit(f"Error: file not found: {path}")
 
-    df = pd.read_csv(path)
+    df = load_csv(path)
     print(f"Loaded: {path}\n")
 
     # Work on snake_case names so --id-col and auto-detection match consistently.
@@ -153,7 +186,7 @@ def main(argv=None):
         print(f"ID column ({source}): {id_col}")
 
     profile(prof, id_col)
-    cleaned = clean(df)
+    cleaned = clean(df, args.drop_duplicates)
 
     out_dir = Path(args.output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)

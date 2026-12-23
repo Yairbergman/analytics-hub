@@ -1,0 +1,1 @@
+../../vendor/data-analytics-skills/commands/weekly-report.md

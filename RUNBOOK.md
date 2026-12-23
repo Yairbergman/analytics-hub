@@ -1,0 +1,133 @@
+# Runbook: 45-minute analysis, 45-minute readout
+
+The one page to keep open during a case. The bot does the mechanical work and proposes. Yair approves every step that shapes the analysis.
+
+| Min | Step | Output | Gate |
+|---|---|---|---|
+| 0–5 | Load, profile, mechanical cleaning | Quick brief, table map, `data/cleaned/` | Row changes only |
+| 5–12 | Schema, grain, relationships | Column map, ERD, `DATA_CONTEXT.md` | **STOP 1** |
+| 12–17 | Business question, assumptions | `ASSUMPTIONS.md` | **STOP 2** |
+| 17–33 | Targeted analysis and QA | `sql/`, `notebooks/03_analysis.ipynb` | **STOP 3**, per finding |
+| 33–38 | Reviewer challenge | List of challenges and what would flip each answer | **STOP 4** |
+| 38–45 | Charts and readout | `notebooks/04_visualizations.ipynb`, 5-slide readout | **STOP 5**, final read |
+
+At every stop the bot shows the proposal with its evidence (counts, sample rows, query), lists what is uncertain, and waits.
+
+## 0–5 · Load and profile
+
+```bash
+python3 scripts/load_and_profile.py data/raw/<file>.csv --id-col <id_column>
+```
+
+- Check shape, types, nulls, exact duplicates and the unique ID.
+- Allowed without asking: snake_case names and trimmed text.
+- Anything else (exact duplicate rows, filling nulls, dropping rows, a dedup rule per ID) is proposed first. Once Yair approves dropping exact duplicates, rerun with `--drop-duplicates`.
+
+Then show, in this order:
+
+1. **Quick brief.** One plain line per file (name, what it is, rows × columns, or the document type), then a short bullet per question or deliverable in the task. Don't answer them yet. With no question file, say the question gets defined at STOP 2.
+2. **Table map.** One table per file, with rows × columns in the header. Define jargon on first use.
+
+| Column | Plain-English meaning | Type | Null % | Distinct | Unique or multiple rows? |
+|---|---|---|---|---|---|
+| _..._ | _..._ | _..._ | _..._ | _..._ | `Unique (1:1)` or `Multiple rows (1:N)` |
+
+3. **Clean now.** True data bugs only: exact duplicates, corrupt rows, broken dates or types, impossible values. Issue, evidence with a count, suggested fix. Ask before changing data.
+4. **Notes for later.** One-line bullets on metric and domain choices (blank optional columns, internal rows, which ID to group by). No approval needed now. Come back to the ones that matter after STOP 2.
+
+**Paste to start:**
+```text
+These are the files, help with the analysis.
+```
+
+## 5–12 · Schema and grain → STOP 1
+
+The bot shows four things:
+1. **Column roles**, added to the table map: PK / FK / attribute / measure / timestamp, and confidence.
+2. **Entities and grain:** entity, source table, "one row = ...", candidate key, evidence.
+3. **Proposed ERD** in Mermaid, marked as proposed:
+
+```mermaid
+erDiagram
+    CUSTOMERS ||--o{ ORDERS : "places (proposed 1:N)"
+    ORDERS }o--|| PRODUCTS : "contains (proposed N:1)"
+```
+
+4. **Relationship checks:** key match rate, orphan share, row count before and after each join (`sql/sample_queries.sql`).
+
+**Paste to correct:**
+```text
+Fix the relationship between X and Y, it's many-to-many.
+```
+```text
+The grain of table X is one row per [entity] per [time unit]. Update the ERD and show me again before continuing.
+```
+
+Once approved, fill `DATA_CONTEXT.md`.
+
+## 12–17 · Question and assumptions → STOP 2
+
+- One sentence: *who* decides *what*, based on *which metric*.
+- In `ASSUMPTIONS.md`: population, denominator, time window, metric definitions, cleaning rules, hypotheses.
+- Go back to the notes for later that affect this question.
+- Agree on 2–4 targeted questions. No analysis query runs before sign-off.
+
+**Paste to lock it:**
+```text
+Write down the exact business question and our upfront assumptions in ASSUMPTIONS.md first. Show them to me for approval before running any analysis.
+```
+
+## 17–33 · Analysis and QA → STOP 3
+
+- Run only the agreed questions. Every number comes from a saved query or script.
+- Look up the matching trap in `BASE_CASES.md`, then run `standards/QA_GATE.md`.
+- Present each result as: observation (number and source), interpretation (marked *hypothesis* if unproven), open questions.
+
+**Paste to move to SQL:**
+```text
+Approved. Move to SQL: write the QA checks first (row counts, unique IDs, nulls, unmapped keys), then the main query answering our approved business question. Show me the SQL and row counts before interpreting.
+```
+
+## 33–38 · Reviewer challenge → STOP 4
+
+The bot tries to break each conclusion:
+- Other explanations: mix shift, self-selection, seasonality, a logging change, a few large accounts.
+- Traps: Simpson's paradox, join fan-out, orphan keys dropped by an inner join, A/B peeking or sample ratio mismatch.
+- What cut, metric or missing data would flip the recommendation.
+
+**Paste to start it:**
+```text
+Switch to adversarial reviewer. Try to break every conclusion, say what evidence would flip each answer, and wait for my approval of each challenge before building any chart or the readout.
+```
+
+## 38–45 · Charts and readout → STOP 5
+
+- Use the `hub-charts` skill for every chart.
+- One takeaway per chart, written as the title. Labeled axes, sample size in the subtitle.
+- Fill the 5 slides in `templates/PRESENTATION_TEMPLATE.md` with approved findings only. For a written summary instead, use `templates/analysis-brief.md`.
+- Never show a blended average without the segment cut when segments disagree.
+- If Yair has a deck or dashboard he likes, match its style. Ask whether he wants slides or a dashboard.
+
+**Paste for charts:**
+```text
+The numbers are verified. Build the first chart in notebooks/04_visualizations.ipynb: one clear takeaway in the title, labeled axes, exact sample size/denominator in the subtitle, and no extra clutter.
+```
+**Paste for the readout:**
+```text
+Draft the 5-slide executive readout from templates/PRESENTATION_TEMPLATE.md using approved findings only. Answer first. Include the journey flowchart with step-to-step CVR, Activation/Adoption/Retention/Guardrails, a mandatory segmentation cut, and caveats. Label any unproven cause as a hypothesis.
+```
+**Paste for a written summary:**
+```text
+Draft the executive summary from our verified findings only: problem definition, brief methodology, 3–5 findings with exact numbers (each linked to its query/script), key limitations, and one concrete recommendation. Label any unproven cause as a hypothesis.
+```
+
+## Any time
+
+Approve:
+```text
+Approved, continue
+```
+Stop and reset:
+```text
+Stop. List only what you've done so far and what you assume. Wait for my instruction.
+```

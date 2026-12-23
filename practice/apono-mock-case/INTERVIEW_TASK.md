@@ -19,7 +19,7 @@ Treat the file as the *only* data you have. There are **no** access-request, app
 | Analysis (profile → agree schema/question → analyze → challenge your own conclusions) | **45 min** |
 | Executive readout to Head of Product + VP Security (presenting, then Q&A) | **45 min** |
 
-Work with Claude inside `analytics-hub` using the gated workflow (`WORKFLOW.md`). You approve every gate; every number must trace to a query or script.
+Work with Claude inside `analytics-hub` using the gated workflow (`RUNBOOK.md`). You approve every gate; every number must trace to a query or script.
 
 ## Business questions
 Answer all four; define every metric (formula, population, denominator, time window) before you compute it.
