@@ -89,6 +89,7 @@ Switch to adversarial reviewer. Try to break every conclusion, say what evidence
 
 ## 38–45 · Charts and readout → STOP 5
 
+- Use the `hub-charts` skill for every chart.
 - One takeaway per chart, written as the title. Labeled axes, sample size in the subtitle.
 - Fill `templates/analysis-brief.md` with approved findings only, in this order: answer, problem, method, 3–5 findings with numbers, one recommendation with a low / base / high range, limitations.
 - If Yair has a deck or dashboard he likes, match its style. Ask whether he wants slides or a dashboard.

@@ -28,6 +28,7 @@ Do the setup before the clock starts.
 | Grain, concentration and join checks | [`templates/eda-starter.py`](templates/eda-starter.py) |
 | SQL patterns and QA queries | [`sql/`](sql/sample_queries.sql), [`playbooks/`](playbooks/sql-qa-checks.sql) |
 | Notebooks, in order | [`notebooks/`](notebooks/) |
+| Chart style and examples | [`my-skills/hub-charts/`](my-skills/hub-charts/SKILL.md) |
 | Readout template | [`templates/analysis-brief.md`](templates/analysis-brief.md) |
 | Finished work, one folder each | [`analyses/`](analyses/README.md) |
 | Practice case | [`practice/`](practice/apono-mock-case/INTERVIEW_TASK.md) |

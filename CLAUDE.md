@@ -23,4 +23,5 @@ Yair Bergman's kit for analytics cases and assignments. When Yair brings a datas
 
 - Load CSVs with `load_csv` from `scripts/load_and_profile.py`, not `pd.read_csv`. It keeps IDs and leading zeros intact.
 - Skills, commands and the `analysis-reviewer` agent load from `.claude/`. `vendor/` is a read-only snapshot. Personal skills go in `my-skills/`, then run `scripts/link_skills.sh`.
+- Draw every chart with the `hub-charts` skill (`my-skills/hub-charts/`), so all charts share one style.
 - Never commit raw data, query exports, credentials or keys.
