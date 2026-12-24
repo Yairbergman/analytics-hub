@@ -27,6 +27,16 @@ One `█` per completed stage.
 6. **Corrections are stated.** If a number changes, say what changed and why.
 7. **No leftovers.** Log and drop scratch tables.
 
+## Tell the story
+
+From Yair's feedback on a practice case (2026-12-24). Applies to every finding, chart and readout.
+
+1. **Tell it in this order:** what changed → how it did vs. the comparison → better or worse by X → try to break it by segment, time and guardrails → what to do.
+2. **One headline number first.** Then only what supports or breaks it. No fluff, no long tables.
+3. **Every graph explains itself.** Metric, dimension, the highlighted point, a label per section, and what we learn. Yair should never have to work out a graph. Details in the `hub-charts` skill.
+4. **Plain words.** Say "roll out to X" or "don't roll out yet", never "ship". Say "not proven" when the data is too small.
+5. **Second opinion before showing findings.** Run the `analysis-reviewer` agent on the draft, fix what it finds, then show Yair the short version.
+
 ## Technical notes
 
 - Load CSVs with `load_csv` from `scripts/load_and_profile.py`, not `pd.read_csv`. It keeps IDs and leading zeros intact.
