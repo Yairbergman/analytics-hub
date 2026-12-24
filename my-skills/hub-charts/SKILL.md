@@ -34,9 +34,23 @@ If none fits, call `hc.use()` and use plain matplotlib with colours from `hc.C`.
 
 Findings and Recommendation slides each need one of these charts (or a compact diagram such as Impact × Effort).
 
+## Every graph explains itself
+
+The reader should never have to work out what a graph means. Put these five things on the graph:
+
+| Part | What to write | Example |
+|---|---|---|
+| Metric | Name and formula | `Metric: activation rate = activated ÷ signups` |
+| Dimension | What the data is split by, and what each colour means | `Dimension: month, by test group (blue = new flow, gray = control)` |
+| Highlight | The one point, in colour or shaded, with its number. The rest is muted | `+12 points` inside the shaded gap |
+| Sections | A numbered label per area, with a few words on what it shows | `1. Before launch: no difference` · `2. After launch: a clear gap` |
+| Lesson | One line at the bottom | `What we learn: the new flow works for small teams, not proven for large ones` |
+
+With the functions here, pass metric and dimension as `subtitle` and add the rest with `fig.text` or `ax.text`. In chat, repeat the same parts in a few short bullets under the graph.
+
 ## Rules
 
-1. The title is the takeaway, with its number. The subtitle has population, window and n.
+1. The title is the takeaway, with its number. The subtitle names the metric and the dimension (see above). Population, window and n go in the footer.
 2. Blue, orange, teal, purple, indigo, brown, in that order. A group keeps its colour on every chart.
 3. Green and red only mean better and worse.
 4. A dashed line with an open dot means the last period is not complete. Pass `partial=True`.

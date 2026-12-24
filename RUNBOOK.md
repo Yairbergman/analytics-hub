@@ -98,7 +98,9 @@ Write down the exact business question and our upfront assumptions in ASSUMPTION
 
 - Run only the agreed questions. Every number comes from a saved query or script.
 - Look up the matching trap in `BASE_CASES.md`, then run `standards/QA_GATE.md`.
-- Present each result as: observation (number and source), interpretation (marked *hypothesis* if unproven), open questions.
+- Present results as a short story: what changed, how it did vs. the comparison, better or worse by X, what broke when challenged by segment, what to do. Every number keeps its source. Mark unproven causes *hypothesis*.
+- Show one self-explaining graph per point: metric, dimension, highlight, section labels, what we learn.
+- Run the `analysis-reviewer` agent on the draft and fix what it finds before showing Yair.
 
 **Paste to move to SQL:**
 ```text
@@ -120,7 +122,7 @@ Switch to adversarial reviewer. Try to break every conclusion, say what evidence
 ## 38–45 · Charts and readout → STOP 5
 
 - Use the `hub-charts` skill for every chart. Match the chart to the insight; vary types across the deck.
-- One takeaway per chart, written as the title. Labeled axes, sample size in the subtitle.
+- One takeaway per chart, written as the title. Metric, dimension, highlight, section labels and lesson on the chart; sample size in the footer.
 - Fill the 5 slides in `templates/PRESENTATION_TEMPLATE.md` with approved findings only. For a written summary instead, use `templates/analysis-brief.md`.
 - **Visual-first.** Findings and Recommendation slides each need a chart or diagram.
 - **Text cap.** Zero prose paragraphs. Max 3–4 short bullets (≤ 10 words) or a compact table (max 5 rows, 2–5 word cells). Caveats: max 3 one-liners.
@@ -130,7 +132,7 @@ Switch to adversarial reviewer. Try to break every conclusion, say what evidence
 
 **Paste for charts:**
 ```text
-The numbers are verified. Build the first chart in notebooks/04_visualizations.ipynb with hub-charts: match the chart type to the insight, one clear takeaway in the title, labeled axes, exact sample size/denominator in the subtitle.
+The numbers are verified. Build the first chart in notebooks/04_visualizations.ipynb with hub-charts: match the chart type to the insight, one clear takeaway in the title, metric and dimension written on the chart, the key point highlighted, each section labeled, a "What we learn" line, sample size in the footer.
 ```
 **Paste for the readout:**
 ```text

@@ -7,12 +7,13 @@ Use this file for **every** final readout. Copy the five slides, fill them with 
 ## Hard rules
 
 1. **Answer first.** Lead with the decision-changing number. Findings only.
-2. **Visual-first.** Every Findings and Recommendation slide includes a `hub-charts` chart or a compact diagram. Title = takeaway with the exact number. Subtitle = population, denominator, time window, `n`.
+2. **Visual-first.** Every Findings and Recommendation slide includes a `hub-charts` chart or a compact diagram. Title = takeaway with the exact number. On the chart: metric, dimension, highlighted point, section labels and a "What we learn" line. Footer = population, time window, `n`.
 3. **Match the chart to the insight.** Vary types across the deck. See the picker below.
-4. **Text cap.** Zero prose paragraphs. Per slide: max 3–4 short bullets (≤ 10 words each) **or** a compact summary table (max 5 rows, 2–5 word cells). Caveats: max 3 one-liners (≤ 10 words each).
+4. **Text cap.** Zero prose paragraphs. Per slide: max 3–4 short bullets (≤ 10 words each) **or** a compact summary table (max 5 rows, 2–5 word cells). Caveats: max 3 one-liners (≤ 10 words each). Labels on the chart itself don't count toward the cap.
 5. **Define jargon on first use.** Example: `Activation` = first value action.
 6. **Neutral text + at most 2–3 chart colors.** 1 highlight accent, muted rest, thin gray line for SLA / target / baseline.
-7. **Segment cut before any blended average** when segments diverge. Check Simpson's paradox.
+7. **Plain words.** "Roll out to X", never "ship". "Not proven" when the sample is too small.
+8. **Segment cut before any blended average** when segments diverge. Check Simpson's paradox.
 
 Also:
 
@@ -208,7 +209,10 @@ Chart checklist:
 
 - [ ] Drawn with the `hub-charts` skill
 - [ ] Title is the takeaway with exact numbers
-- [ ] Subtitle names population, denominator, time window, and `n`
+- [ ] Metric (with formula) and dimension are written on the chart
+- [ ] The one point is highlighted; each section has a short label
+- [ ] A "What we learn" line closes the chart
+- [ ] Footer names population, time window, and `n`
 - [ ] 1 highlight accent, muted rest, thin gray line for SLA / target / baseline
 - [ ] Direct labels
 - [ ] Segment cut shown whenever a blended average appears
