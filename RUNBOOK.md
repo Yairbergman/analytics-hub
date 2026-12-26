@@ -13,6 +13,20 @@ The one page to keep open during a case. The bot does the mechanical work and pr
 
 At every stop the bot shows the proposal with its evidence (counts, sample rows, query), lists what is uncertain, and waits.
 
+## Progress bar (every reply)
+
+Print both lines at the top of every reply:
+
+```text
+Progress: [██░░░░░░] 2/8 · Current: Data Cleanup
+✅ 1. Data Mapping | 🔄 2. Data Cleanup | ⬜ 3. ERD & Grain (STOP 1) | ⬜ 4. Question & Metrics (STOP 2) | ⬜ 5. Analysis (STOP 3) | ⬜ 6. Reviewer Gate (STOP 4) | ⬜ 7. Visuals | ⬜ 8. Readout (STOP 5)
+Questions: [x] Q1 Access friction | [>] Q2 Standing privilege | [ ] Q3 High-risk activity | [!] Q4 Prioritization — no cost data
+```
+
+- `[x]` answered with verified numbers · `[>]` working on it now · `[ ]` not answered yet · `[!]` not answerable from the data (1-line reason).
+- Mark `[x]` only after a verified answer. Never skip a question silently.
+- Until questions are numbered, print `Questions: not numbered yet`.
+
 ## 0–5 · Load and profile
 
 ```bash
@@ -25,7 +39,7 @@ python3 scripts/load_and_profile.py data/raw/<file>.csv --id-col <id_column>
 
 Then show, in this order:
 
-1. **Quick brief.** One plain line per file (name, what it is, rows × columns, or the document type), then a short bullet per question or deliverable in the task. Don't answer them yet. With no question file, say the question gets defined at STOP 2.
+1. **Quick brief.** One plain line per file (name, what it is, rows × columns, or the document type). Then extract every question or deliverable and number them `Q1`, `Q2`, `Q3`, … with a 3–5 word label. Don't answer them yet. With no question file, say the questions get numbered at STOP 2.
 2. **Table map.** One table per file, with rows × columns in the header. Define jargon on first use. Put Role on the map from the start.
 
 | Column | Meaning | Role | Distinct | Rows per value | Values |
@@ -88,6 +102,7 @@ Once approved, fill `DATA_CONTEXT.md`.
 - In `ASSUMPTIONS.md`: population, denominator, time window, metric definitions, cleaning rules, hypotheses.
 - Go back to the notes for later that affect this question.
 - Agree on 2–4 targeted questions. No analysis query runs before sign-off.
+- If Step 1 had no question file, number the agreed questions `Q1`, `Q2`, … now. If Step 1 already numbered them, keep those IDs.
 
 **Paste to lock it:**
 ```text
@@ -97,6 +112,7 @@ Write down the exact business question and our upfront assumptions in ASSUMPTION
 ## 17–33 · Analysis and QA → STOP 3
 
 - Run only the agreed questions. Every number comes from a saved query or script.
+- Map each finding to `Q1..Qn`. A question stays `[ ]` or `[>]` until its answer is verified. If the data cannot answer it, mark `[!]` with a 1-line reason.
 - Look up the matching trap in `BASE_CASES.md`, then run `standards/QA_GATE.md`.
 - Present results as a short story: what changed, how it did vs. the comparison, better or worse by X, what broke when challenged by segment, what to do. Every number keeps its source. Mark unproven causes *hypothesis*.
 - Show one self-explaining graph per point: metric, dimension, highlight, section labels, what we learn.
@@ -121,6 +137,7 @@ Switch to adversarial reviewer. Try to break every conclusion, say what evidence
 
 ## 38–45 · Charts and readout → STOP 5
 
+- **Pre-readout gate.** List `Q1..Qn`. Confirm zero `[ ]` remain. Each question is `[x]` with verified numbers, or `[!]` with a 1-line reason. Do not start the readout while any question is still `[ ]`.
 - Use the `hub-charts` skill for every chart. Match the chart to the insight; vary types across the deck.
 - One takeaway per chart, written as the title. Metric, dimension, highlight, section labels and lesson on the chart; sample size in the footer.
 - Fill the 5 slides in `templates/PRESENTATION_TEMPLATE.md` with approved findings only. For a written summary instead, use `templates/analysis-brief.md`.
