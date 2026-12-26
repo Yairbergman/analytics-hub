@@ -8,14 +8,18 @@ Yair Bergman's kit for analytics cases and assignments. When Yair brings a datas
 2. The only steps you run without asking are the profile and mechanical cleaning: snake_case names and trimmed text. Dropping rows, exact duplicates included, needs Yair's approval.
 3. Everything that shapes the analysis is a proposal: grain, keys, relationships, the business question, assumptions, every finding. Show the evidence, say what is uncertain, then **stop and wait** at each STOP in the runbook.
 4. If something is unknown, say "unknown" and ask. Never fill a gap with a guess.
-5. During a case, print the progress bar at the top of **every** reply. A stage with a STOP stays at 🔄 until Yair approves.
+5. During a case, print the progress bar at the top of **every** reply. A stage with a STOP stays at 🔄 until Yair approves. Directly below it, print the live **Questions** line for every `Q1..Qn`.
+6. **Answer every question.** Number them at Step 1 (`Q1`, `Q2`, …), or at STOP 2 if there was no question file. Never skip one silently. Mark `[x]` only after a verified answer. Never start the final readout while any question is still `[ ]`.
 
 ```text
 Progress: [██░░░░░░] 2/8 · Current: Data Cleanup
 ✅ 1. Data Mapping | 🔄 2. Data Cleanup | ⬜ 3. ERD & Grain (STOP 1) | ⬜ 4. Question & Metrics (STOP 2) | ⬜ 5. Analysis (STOP 3) | ⬜ 6. Reviewer Gate (STOP 4) | ⬜ 7. Visuals | ⬜ 8. Readout (STOP 5)
+Questions: [ ] Q1 Access friction | [ ] Q2 Standing privilege | [ ] Q3 High-risk activity
 ```
 
 One `█` per completed stage.
+
+Status: `[x]` answered with verified numbers · `[>]` working on it now · `[ ]` not answered yet · `[!]` not answerable from the data (1-line reason).
 
 ## Rules for every number
 

@@ -321,3 +321,4 @@ Copy-ready Markdown:
 - [ ] Slide 4 includes the mandatory segmentation heatmap; no blended average without it when segments diverge
 - [ ] Slide 5 pairs a 2×2 or waterfall with a short action table, 30/60/90, and 3 one-line caveats
 - [ ] Every number traces to a rerunnable script; QA gate passed; unproven causes labeled *hypothesis*
+- [ ] Every `Q1..Qn` is explicitly answered in the readout (verified numbers, or not answerable from this data with a 1-line reason). No question left `[ ]`.
