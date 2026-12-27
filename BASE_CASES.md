@@ -2,6 +2,22 @@
 
 Fast-scan playbooks for the 13 most common data issues in a 45-minute analytics interview. Every detection and fix snippet is kept under 5 lines.
 
+## Interview Trap Radar
+
+Scan at Step 1. Flag only traps the data actually triggers. The reviewer re-checks the analytical ones before findings go out.
+
+| Trap | How to spot | Standard fix |
+|---|---|---|
+| 1. Partial period / MTD cliff | `max(date)` is before the period end | Exclude the partial period from trends, or compare same-day MTD (days 1–N) |
+| 2. New vs. existing mix shift | Headline moved, but new and existing customers did not | Split New vs. Existing and show volume share |
+| 3. Revenue normalization: Monthly vs. Annual | Mix of monthly and annual billing in one total | Normalize to MRR = `annual ÷ 12`. Keep cash collected separate from recurring MRR/ARR |
+| 4. Right-censoring / immature cohorts | Recent signups have not had the full window | Restrict the denominator to `signup_date <= max_date - window` |
+| 5. Unit-of-analysis mismatch: Account vs. Seat vs. ARR | Account count and ARR (or seats) tell different stories | Check both the unweighted account count and the ARR/seat-weighted view |
+| 6. Calendar & weekday mix | Periods have different lengths or weekday counts | Normalize to a daily average, or compare weekday-matched periods |
+| 7. Missing zero-activity rows / survivorship bias | Inactive accounts or users never appear in the event table | `LEFT JOIN` from the master `accounts` / `users` table |
+| 8. Gross vs. Net, refunds, FX, & test accounts | Mixed currency, negative/refund rows, or internal email domains | Check these in Step 1. Exclude or label them before any total |
+| 9. Mean vs. Median & average-of-ratios | Skewed durations or spend; rates averaged across groups | Use median + P90 for skewed durations/spend. Overall rates = `SUM(num) / SUM(den)` |
+
 ---
 
 ## 1. Missing Values

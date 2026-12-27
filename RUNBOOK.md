@@ -6,26 +6,28 @@ The one page to keep open during a case. The bot does the mechanical work and pr
 |---|---|---|---|
 | 0–5 | Load, profile, mechanical cleaning | Quick brief, table map, `data/cleaned/` | Row changes only |
 | 5–12 | Schema, grain, relationships | Column map, ERD, `DATA_CONTEXT.md` | **STOP 1** |
-| 12–17 | Business question, assumptions | `ASSUMPTIONS.md` | **STOP 2** |
-| 17–33 | Targeted analysis and QA | `sql/`, `notebooks/03_analysis.ipynb` | **STOP 3**, per finding |
+| 12–17 | Business question, assumptions, derived metrics | `ASSUMPTIONS.md`, metric table | **STOP 2**, then Build Metrics |
+| 17–33 | One question at a time, plus QA | `sql/`, `notebooks/03_analysis.ipynb` | **STOP 3**, per question |
 | 33–38 | Reviewer challenge | List of challenges and what would flip each answer | **STOP 4** |
-| 38–45 | Charts and readout | `notebooks/04_visualizations.ipynb`, 5-slide readout | **STOP 5**, final read |
+| 38–45 | Charts, readout, Q&A prep | `notebooks/04_visualizations.ipynb`, 5-slide readout, prep card | **STOP 5**, final read |
 
 At every stop the bot shows the proposal with its evidence (counts, sample rows, query), lists what is uncertain, and waits.
 
 ## Progress bar (every reply)
 
-Print both lines at the top of every reply:
+Print these lines at the top of every reply:
 
 ```text
 Progress: [██░░░░░░] 2/8 · Current: Data Cleanup
 ✅ 1. Data Mapping | 🔄 2. Data Cleanup | ⬜ 3. ERD & Grain (STOP 1) | ⬜ 4. Question & Metrics (STOP 2) | ⬜ 5. Analysis (STOP 3) | ⬜ 6. Reviewer Gate (STOP 4) | ⬜ 7. Visuals | ⬜ 8. Readout (STOP 5)
 Questions: [x] Q1 Access friction | [>] Q2 Standing privilege | [ ] Q3 High-risk activity | [!] Q4 Prioritization — no cost data
+Pacing (45m): Map & Clean: 8m · Metrics & Cuts: 7m · Q1..Qn: 18m · Reviewer + Charts: 7m · Readout & Q&A: 5m
 ```
 
 - `[x]` answered with verified numbers · `[>]` working on it now · `[ ]` not answered yet · `[!]` not answerable from the data (1-line reason).
 - Mark `[x]` only after a verified answer. Never skip a question silently.
 - Until questions are numbered, print `Questions: not numbered yet`.
+- If one question runs long while others are still `[ ]`, give a 1-line nudge and ask whether to lock what is done.
 
 ## 0–5 · Load and profile
 
@@ -59,6 +61,7 @@ Then show, in this order:
 
 3. **Clean now.** True data bugs only: exact duplicates, corrupt rows, broken dates or types, impossible values. Issue, evidence with a count, suggested fix. Ask before changing data.
 4. **Notes for later.** One-line bullets on metric and domain choices (blank optional columns, internal rows, which ID to group by). No approval needed now. Come back to the ones that matter after STOP 2.
+5. **Trap scan.** Check the Interview Trap Radar in `BASE_CASES.md`. Flag only traps this data actually triggers: partial period / MTD tail, billing-cycle mix (monthly vs. annual), immature cohorts, test / refund / FX rows. One line each, with the count.
 
 **Paste to start:**
 ```text
@@ -109,8 +112,37 @@ Once approved, fill `DATA_CONTEXT.md`.
 Write down the exact business question and our upfront assumptions in ASSUMPTIONS.md first. Show them to me for approval before running any analysis.
 ```
 
+## Build Metrics & Segments (before any analysis query)
+
+After Clean and STOP 2, before Analysis. No analysis query runs until this table is approved.
+
+Propose only the derived columns this dataset needs:
+
+| Column | Kind | Formula |
+|---|---|---|
+| `customer_type` | Dimension | `New` if first activity is in the window, else `Existing` |
+| `is_partial_period` | Flag | `max(date)` is before the period end |
+| `is_matured` | Flag | `signup_date <= max_date - window` |
+| `mrr` | Metric | `annual_amount / 12` when billing is annual |
+| Activation | Metric | numerator ÷ denominator, with the window |
+| Adoption | Metric | numerator ÷ denominator, with the window |
+| Retention | Metric | numerator ÷ denominator, with the window |
+| Guardrails | Metric | numerator ÷ denominator, with the window |
+
+Yair approves, edits, or adds columns. Write the locked formulas into `ASSUMPTIONS.md`. Every `Q1..Qn` uses these same definitions.
+
+**Paste to lock metrics:**
+```text
+Propose the derived columns and metric formulas for this case. Wait for my approval before running any analysis query.
+```
+
 ## 17–33 · Analysis and QA → STOP 3
 
+- Analysis is **one question per turn**: `Q1`, then `Q2`, then `Q3`. Never dump every question in one wall of text.
+- For the current question (`[>] Qk`):
+  1. Propose the exact cut, segment and metric.
+  2. Run it. Present the short story and one self-explaining chart.
+  3. Stop and ask: *"Lock Qk as `[x]` and move to Q(k+1), or slice it another way?"*
 - Run only the agreed questions. Every number comes from a saved query or script.
 - Map each finding to `Q1..Qn`. A question stays `[ ]` or `[>]` until its answer is verified. If the data cannot answer it, mark `[!]` with a 1-line reason.
 - Look up the matching trap in `BASE_CASES.md`, then run `standards/QA_GATE.md`.
@@ -128,7 +160,9 @@ Approved. Move to SQL: write the QA checks first (row counts, unique IDs, nulls,
 The bot tries to break each conclusion:
 - Other explanations: mix shift, self-selection, seasonality, a logging change, a few large accounts.
 - Traps: Simpson's paradox, join fan-out, orphan keys dropped by an inner join, A/B peeking or sample ratio mismatch.
+- Analytical traps from the Interview Trap Radar: New vs. Existing split, Account vs. ARR weighting, matured cohorts, median vs. mean, zero-activity rows.
 - What cut, metric or missing data would flip the recommendation.
+- After the review, one line Yair can say out loud: *"What I caught & adjusted: …"*
 
 **Paste to start it:**
 ```text
@@ -158,6 +192,18 @@ Draft the 5-slide executive readout from templates/PRESENTATION_TEMPLATE.md usin
 **Paste for a written summary:**
 ```text
 Draft the executive summary from our verified findings only: problem definition, brief methodology, 3–5 findings with exact numbers (each linked to its query/script), key limitations, and one concrete recommendation. Label any unproven cause as a hypothesis.
+```
+
+## After the readout · Speaker & Q&A Prep Card
+
+After the 5 slides, not as a 6th slide:
+
+- **30-second opening pitch:** headline answer, why it matters, recommendation.
+- **5 tough follow-ups** tailored to the findings (seasonality, ARR vs. account weighting, excluded rows, how to test the recommendation, biggest risk). Each gets a 2-sentence answer with verified numbers.
+
+**Paste for the prep card:**
+```text
+After the 5-slide readout, write the Speaker & Q&A Prep Card: a 30-second opening pitch, then 5 tough interviewer follow-ups tailored to these findings, each with a 2-sentence answer backed by verified numbers.
 ```
 
 ## Any time
