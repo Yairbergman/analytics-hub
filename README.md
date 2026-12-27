@@ -15,12 +15,16 @@ pip install -r requirements.txt
 
 Do the setup before the clock starts.
 
+**On another computer / browser AI:** `git clone https://github.com/Yairbergman/analytics-hub.git` (no GitHub login required; the repo is public). For ChatGPT, Claude.ai, or Gemini, open [`PROMPT.md`](PROMPT.md) and paste it with the test files.
+
 ## What is where
 
 | Need | File |
 |---|---|
 | Steps, timing, prompts to paste | [`RUNBOOK.md`](RUNBOOK.md) |
 | Rules Claude follows | [`CLAUDE.md`](CLAUDE.md) |
+| Auto-loaded rules for Cursor / Codex | [`AGENTS.md`](AGENTS.md) |
+| Standalone copy-paste prompt for any browser AI | [`PROMPT.md`](PROMPT.md) |
 | Fill in per case | [`DATA_CONTEXT.md`](DATA_CONTEXT.md), [`ASSUMPTIONS.md`](ASSUMPTIONS.md) |
 | Fix for a common data trap | [`BASE_CASES.md`](BASE_CASES.md) |
 | Checks before sharing a number | [`standards/QA_GATE.md`](standards/QA_GATE.md) |
