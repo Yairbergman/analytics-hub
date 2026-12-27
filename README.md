@@ -32,7 +32,6 @@ Do the setup before the clock starts.
 | 5-slide visual readout | [`templates/PRESENTATION_TEMPLATE.md`](templates/PRESENTATION_TEMPLATE.md) |
 | Written summary | [`templates/analysis-brief.md`](templates/analysis-brief.md) |
 | Finished work, one folder each | [`analyses/`](analyses/README.md) |
-| Practice case | [`practice/`](practice/apono-mock-case/INTERVIEW_TASK.md) |
 
 ## Skills
 

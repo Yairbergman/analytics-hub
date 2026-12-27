@@ -18,8 +18,6 @@ data/**
 !data/raw/.gitkeep
 !data/cleaned/.gitkeep
 data/raw/*.csv
-practice/**/data/*
-!practice/**/data/.gitkeep
 
 # Secrets
 .env
