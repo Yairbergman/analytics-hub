@@ -16,9 +16,11 @@ The analysis, query, notebook, or summary named in your task. Read DATA_CONTEXT.
 4. **SQL traps**: run `vendor/data-analytics-skills/01-data-quality-validation/sql-review/scripts/sql_lint.py --input <file>` (or `--sql`) on every query. Check grain and fan-out (COUNT(*) vs COUNT(DISTINCT key) after joins), LEFT JOIN filters, partial periods, time zones, test or internal rows, NULL handling. See `vendor/data-analytics-skills/01-data-quality-validation/sql-review/references/ai_sql_traps.md`.
 5. **Reasoning**: mix vs. rate (Simpson's paradox), correlation stated as causation, small samples, post-hoc segments, missing comparison baseline, claims stronger than the evidence.
 6. **Presentation**: does each number in the summary match the analysis? Are caveats that could change the decision stated? Does each chart state its metric, dimension, highlighted point and lesson, in plain words?
+7. **Analytical traps** from the Interview Trap Radar in `BASE_CASES.md`: New vs. Existing split, Account vs. ARR (or seat) weighting, matured cohorts only in the retention denominator, median vs. mean on skewed durations or spend, zero-activity rows kept via a `LEFT JOIN` from the master table.
 
 ## Output
 - **Verdict**: READY / READY WITH CAVEATS / FIX FIRST. Use `FIX FIRST` if any `Q1..Qn` is missing or unanswered.
+- **What I caught & adjusted**: one line Yair can say out loud. Name the trap and the fix, or say none of the analytical traps fired.
 - **Must-fix**: each with evidence (query, numbers) and the fix
 - **Should-fix** and **checked and fine** (so the author knows what was covered)
 - Keep it under ~300 words unless there are many must-fix items.

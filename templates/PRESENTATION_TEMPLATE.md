@@ -1,6 +1,6 @@
 # Executive Presentation Template — 5-Slide Visual Readout
 
-Use this file for **every** final readout. Copy the five slides, fill them with approved findings only, and delete unused placeholders. Do not add slides, methodology essays, or extra sections.
+Use this file for **every** final readout. Copy the five slides, fill them with approved findings only, and delete unused placeholders. Do not add slides, methodology essays, or extra sections. After the 5 slides, add the Speaker & Q&A Prep Card. It is not a 6th slide.
 
 ---
 
@@ -322,3 +322,26 @@ Copy-ready Markdown:
 - [ ] Slide 5 pairs a 2×2 or waterfall with a short action table, 30/60/90, and 3 one-line caveats
 - [ ] Every number traces to a rerunnable script; QA gate passed; unproven causes labeled *hypothesis*
 - [ ] Every `Q1..Qn` is explicitly answered in the readout (verified numbers, or not answerable from this data with a 1-line reason). No question left `[ ]`.
+- [ ] Speaker & Q&A Prep Card is filled after the 5 slides: 30-second pitch + 5 tough follow-ups with verified numbers.
+
+---
+
+## Speaker & Q&A Prep Card
+
+Fill this after the 5 slides. Yair uses it to open and to answer follow-ups. It is not a slide.
+
+**30-second opening pitch** (headline answer + why it matters + recommendation):
+
+> `<Headline number, denominator, time window.>` `<Why it matters for the decision.>` `<Recommendation: roll out to X / don't roll out yet.>`
+
+**5 tough follow-ups.** Tailor them to the actual findings. Each answer is 2 sentences, backed by verified numbers.
+
+| # | Follow-up | 2-sentence answer |
+|---|---|---|
+| 1 | Seasonality: is the move just the calendar? | |
+| 2 | ARR vs. account weighting: does the story hold both ways? | |
+| 3 | Excluded rows: what did we drop, and does it flip the call? | |
+| 4 | How would we test the recommendation? | |
+| 5 | Biggest risk if we roll this out? | |
+
+Swap a row if a different follow-up is more likely for this case. Keep 5 rows. If a number is unknown, write `unknown`.
